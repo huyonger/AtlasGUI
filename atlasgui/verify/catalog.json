@@ -1,0 +1,1098 @@
+{
+  "_doc": "Readable state of the 15 MobileWorld apps on atlas_base. kind: sqlite (device db, copied before reading), content (content provider), files (stat of files under dirs), json_file (device file with JSON), settings (settings list <ns>), url_strings (URLs found in a binary device file), psql (Postgres inside the container's docker-in-docker), container_json_files (JSON files in the container). key: field(s) that identify a row; diff reports added / removed / changed rows.",
+  "sources": [
+    {
+      "id": "calendar.events",
+      "app": "Calendar",
+      "kind": "sqlite",
+      "path": "/data/data/org.fossify.calendar/databases/events.db",
+      "query": "select id, start_ts, end_ts, title, location, description, reminder_1_minutes, reminder_2_minutes, reminder_3_minutes, repeat_interval, repeat_rule, repeat_limit, repetition_exceptions, attendees, flags, event_type, time_zone from events",
+      "key": [
+        "id"
+      ],
+      "fields": {
+        "start_ts": "epoch_s_utc",
+        "end_ts": "epoch_s_utc",
+        "flags": "bit0=all_day",
+        "repeat_interval": "seconds (86400 daily)",
+        "reminder_1_minutes": "-1 = none"
+      },
+      "verifies": [
+        "event added / edited / deleted: title, time, all-day, location, description, reminders, repetition, attendees"
+      ]
+    },
+    {
+      "id": "calendar.event_types",
+      "app": "Calendar",
+      "kind": "sqlite",
+      "path": "/data/data/org.fossify.calendar/databases/events.db",
+      "query": "select * from event_types",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "event type (category) added / renamed / recoloured / deleted"
+      ]
+    },
+    {
+      "id": "calendar.prefs",
+      "app": "Calendar",
+      "kind": "shared_prefs",
+      "path": "/data/data/org.fossify.calendar/shared_prefs/Prefs.xml",
+      "key": [
+        "name"
+      ],
+      "verifies": [
+        "calendar app settings (default reminder, week start, 24h ... appear once changed)"
+      ]
+    },
+    {
+      "id": "clock.alarms",
+      "app": "Clock",
+      "kind": "sqlite",
+      "path": "/data/user_de/0/com.google.android.deskclock/databases/alarms.db",
+      "query": "select _id, hour, minutes, daysofweek, enabled, vibrate, label, ringtone, delete_after_use from alarm_templates",
+      "key": [
+        "_id"
+      ],
+      "fields": {
+        "daysofweek": "bitmask Mon=1 Tue=2 Wed=4 Thu=8 Fri=16 Sat=32 Sun=64 (31 = Mon-Fri)"
+      },
+      "caveats": [
+        "/data/data/com.google.android.deskclock/databases/alarms.db is an empty decoy; use the user_de path"
+      ],
+      "verifies": [
+        "alarm added / deleted, time, enabled, repeat days, label, vibrate, ringtone"
+      ]
+    },
+    {
+      "id": "clock.prefs",
+      "app": "Clock",
+      "kind": "shared_prefs",
+      "path": "/data/user_de/0/com.google.android.deskclock/shared_prefs/com.google.android.deskclock_preferences.xml",
+      "key": [
+        "name"
+      ],
+      "verifies": [
+        "clock settings, timers / world clocks (keys appear once used; to confirm)"
+      ]
+    },
+    {
+      "id": "sms.messages",
+      "app": "Messages",
+      "kind": "content",
+      "uri": "content://sms",
+      "projection": [
+        "_id",
+        "thread_id",
+        "address",
+        "type",
+        "read",
+        "date",
+        "body"
+      ],
+      "key": [
+        "_id"
+      ],
+      "fields": {
+        "type": "1 inbox, 2 sent, 3 draft, 4 outbox, 5 failed, 6 queued",
+        "address": "normalise digits before comparing"
+      },
+      "verifies": [
+        "SMS sent to a number with a body, deleted, marked read"
+      ],
+      "caveats": [
+        "a reset injects an unread \"Just now\" SMS (it is in the before-snapshot)",
+        "baseline holds SMS with 2026 host-clock dates"
+      ]
+    },
+    {
+      "id": "messages.conversations",
+      "app": "Messages",
+      "kind": "sqlite",
+      "path": "/data/data/com.google.android.apps.messaging/databases/bugle_db",
+      "query": "select * from conversations",
+      "key": [
+        "_id"
+      ],
+      "verifies": [
+        "conversation archived / pinned / marked unread (app-only state)"
+      ]
+    },
+    {
+      "id": "contacts.contacts",
+      "app": "Contacts",
+      "kind": "content",
+      "uri": "content://com.android.contacts/contacts",
+      "projection": [
+        "_id",
+        "display_name",
+        "starred"
+      ],
+      "key": [
+        "_id"
+      ],
+      "verifies": [
+        "contact added / deleted / renamed / starred"
+      ]
+    },
+    {
+      "id": "contacts.data",
+      "app": "Contacts",
+      "kind": "content",
+      "uri": "content://com.android.contacts/data",
+      "projection": [
+        "_id",
+        "contact_id",
+        "mimetype",
+        "data1",
+        "data2",
+        "data3",
+        "data4"
+      ],
+      "key": [
+        "_id"
+      ],
+      "fields": {
+        "mimetype": "vnd.android.cursor.item/{name,phone_v2,email_v2,postal-address_v2,organization,nickname,note,contact_event}",
+        "data1": "main value (number, address, ...)"
+      },
+      "verifies": [
+        "phone / email / address / company / nickname / note / birthday of a contact"
+      ],
+      "caveats": [
+        "data1 holds the formatted number (\"555-0101\"); data4 (normalised) may be null: compare digits only"
+      ]
+    },
+    {
+      "id": "files.sdcard",
+      "app": "Files",
+      "kind": "files",
+      "dirs": [
+        "/sdcard/Download",
+        "/sdcard/Documents",
+        "/sdcard/DCIM",
+        "/sdcard/Pictures",
+        "/sdcard/Movies",
+        "/sdcard/Music",
+        "/sdcard/Recordings",
+        "/sdcard/Finance"
+      ],
+      "key": [
+        "path"
+      ],
+      "fields": {
+        "size": "bytes",
+        "mtime": "epoch_s"
+      },
+      "verifies": [
+        "file created / deleted / renamed / moved / copied / zipped; new photo or video (Camera: DCIM/Camera); downloaded attachment (Mail: Download)"
+      ],
+      "exclude": "/.thumbnails/"
+    },
+    {
+      "id": "gallery.favorite",
+      "app": "Gallery",
+      "kind": "sqlite",
+      "path": "/data/data/gallery.photomanager.picturegalleryapp.imagegallery/databases/gallery_db",
+      "query": "select _id, PATH from FAVORITE",
+      "key": [
+        "_id"
+      ],
+      "verifies": [
+        "photo marked favourite"
+      ],
+      "caveats": [
+        "deleting a photo also removes its favourite row"
+      ]
+    },
+    {
+      "id": "gallery.pinned_folders",
+      "app": "Gallery",
+      "kind": "sqlite",
+      "path": "/data/data/gallery.photomanager.picturegalleryapp.imagegallery/databases/gallery_db",
+      "query": "select _id, PATH from PIN_FOLDER",
+      "key": [
+        "_id"
+      ],
+      "verifies": [
+        "folder pinned"
+      ]
+    },
+    {
+      "id": "gallery.hidden_folders",
+      "app": "Gallery",
+      "kind": "sqlite",
+      "path": "/data/data/gallery.photomanager.picturegalleryapp.imagegallery/databases/gallery_db",
+      "query": "select _id, PATH from EXCLUDED_FOLDER",
+      "key": [
+        "_id"
+      ],
+      "verifies": [
+        "folder hidden"
+      ]
+    },
+    {
+      "id": "gallery.covers",
+      "app": "Gallery",
+      "kind": "sqlite",
+      "path": "/data/data/gallery.photomanager.picturegalleryapp.imagegallery/databases/gallery_db",
+      "query": "select _id, FOLDER_PATH, IMAGE_PATH from IMAGE_COVER",
+      "key": [
+        "_id"
+      ],
+      "verifies": [
+        "album cover set"
+      ]
+    },
+    {
+      "id": "gallery.trash",
+      "app": "Gallery",
+      "kind": "files",
+      "dirs": [
+        "/data/data/gallery.photomanager.picturegalleryapp.imagegallery/files/Trash"
+      ],
+      "key": [
+        "path"
+      ],
+      "caveats": [
+        "baseline already holds 3 trashed photos"
+      ],
+      "verifies": [
+        "photo deleted to / restored from the app's trash"
+      ]
+    },
+    {
+      "id": "settings.global",
+      "app": "Settings",
+      "kind": "settings",
+      "namespace": "global",
+      "key": [
+        "name"
+      ],
+      "verifies": [
+        "airplane mode, mobile data, Wi-Fi, Bluetooth, auto time, Do Not Disturb (zen_mode) ..."
+      ]
+    },
+    {
+      "id": "settings.secure",
+      "app": "Settings",
+      "kind": "settings",
+      "namespace": "secure",
+      "key": [
+        "name"
+      ],
+      "verifies": [
+        "location mode, dark theme (ui_night_mode), ..."
+      ],
+      "sliders": [
+        {
+          "page": "Settings > Display > Display size and text",
+          "label": "Display size",
+          "source": "settings.secure",
+          "key": "display_density_forced",
+          "min": "356",
+          "mid": "460",
+          "max": "540"
+        }
+      ]
+    },
+    {
+      "id": "settings.system",
+      "app": "Settings",
+      "kind": "settings",
+      "namespace": "system",
+      "key": [
+        "name"
+      ],
+      "verifies": [
+        "brightness, screen timeout, volumes, ringtone, font scale, 12/24 h ..."
+      ],
+      "sliders": [
+        {
+          "page": "Settings > Sound & vibration",
+          "label": "Media volume",
+          "key": "volume_music_speaker",
+          "min": 0,
+          "mid": 7,
+          "max": 15,
+          "stale_key": "volume_music (stays 5)"
+        },
+        {
+          "page": "Settings > Sound & vibration",
+          "label": "Call volume",
+          "key": "volume_voice_speaker",
+          "min": 1,
+          "mid": 3,
+          "max": 5,
+          "stale_key": "volume_voice (stays 4)"
+        },
+        {
+          "page": "Settings > Sound & vibration",
+          "label": "Ring volume",
+          "key": "volume_ring_speaker",
+          "min": 0,
+          "mid": 3,
+          "max": 7,
+          "stale_key": "volume_ring (stays 5)"
+        },
+        {
+          "page": "Settings > Sound & vibration",
+          "label": "Notification volume",
+          "key": "volume_notification_speaker",
+          "min": 0,
+          "mid": 3,
+          "max": 7,
+          "stale_key": "volume_notification (stays 5)"
+        },
+        {
+          "page": "Settings > Sound & vibration",
+          "label": "Alarm volume",
+          "key": "volume_alarm_speaker",
+          "min": 1,
+          "mid": 4,
+          "max": 7,
+          "stale_key": "volume_alarm (stays 6)"
+        },
+        {
+          "page": "Clock > Settings",
+          "label": "Alarm volume",
+          "key": "volume_alarm_speaker",
+          "min": 1,
+          "mid": 4,
+          "max": 7
+        },
+        {
+          "page": "Settings > Display > Display size and text",
+          "label": "Font size",
+          "key": "font_scale",
+          "min": "0.85",
+          "mid": "1.3",
+          "max": "2.0"
+        }
+      ]
+    },
+    {
+      "id": "mail.sent",
+      "app": "Mail",
+      "kind": "json_file",
+      "path": "/sdcard/Android/data/com.gmailclone/files/sentEmail.json",
+      "key": [
+        "_index"
+      ],
+      "caveats": [
+        "sentEmail.json is one object, overwritten by every send, absent at baseline: only the LAST sent mail can be checked",
+        "star / delete / archive / read are not implemented in the app"
+      ],
+      "verifies": [
+        "mail sent / replied / forwarded: to, subject, body, attachments"
+      ]
+    },
+    {
+      "id": "docreader.recent",
+      "app": "Docreader",
+      "kind": "json_file",
+      "path": "/data/data/at.tomtasche.reader/files/recent_documents.json",
+      "key": [
+        "_index"
+      ],
+      "verifies": [
+        "document opened"
+      ]
+    },
+    {
+      "id": "chrome.bookmarks",
+      "app": "Chrome",
+      "kind": "chrome_bookmarks",
+      "path": "/data/data/com.android.chrome/app_chrome/Default/Bookmarks",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "bookmark added / removed (name, url, folder)"
+      ]
+    },
+    {
+      "id": "chrome.tabs",
+      "app": "Chrome",
+      "kind": "url_strings",
+      "path": "/data/data/com.android.chrome/app_tabs/0/tab0",
+      "key": [
+        "url"
+      ],
+      "caveats": [
+        "History DB is not flushed for minutes: do not use it"
+      ],
+      "verifies": [
+        "page open in the current tab"
+      ]
+    },
+    {
+      "id": "chrome.prefs",
+      "app": "Chrome",
+      "kind": "shared_prefs",
+      "path": "/data/data/com.android.chrome/shared_prefs/com.android.chrome_preferences.xml",
+      "key": [
+        "name"
+      ],
+      "caveats": [
+        "most rows are counters / timestamps that change on every Chrome start: never guard the whole file, check named rows only"
+      ],
+      "verifies": [
+        "Chrome > Settings > Accessibility > Text scaling (user_font_scale_factor, float 0.5..2.0 in 0.05 steps; baseline 1.0)"
+      ]
+    },
+    {
+      "id": "taodian.cart",
+      "app": "Taodian",
+      "kind": "sqlite",
+      "path": "/data/data/com.testmall.app/databases/DCStorage",
+      "query": "select value from DC_940121447_storage where key = 'mall4uni_cart'",
+      "key": [
+        "skuId"
+      ],
+      "caveats": [
+        "baseline DCStorage cart holds 1 item (无糖可乐 SKU 101002 count 1); a UI check once reported 20 items in the cart view, unconfirmed",
+        "adding a SKU already in the cart only raises prodCount"
+      ],
+      "verifies": [
+        "cart items added / removed / count changed (by skuId)"
+      ],
+      "explode": {
+        "field": "value",
+        "json_path": [],
+        "key": [
+          "skuId"
+        ]
+      }
+    },
+    {
+      "id": "taodian.search",
+      "app": "Taodian",
+      "kind": "sqlite",
+      "path": "/data/data/com.testmall.app/databases/DCStorage",
+      "query": "select value from DC_940121447_storage where key = 'recentSearch'",
+      "explode": {
+        "field": "value",
+        "json_path": [
+          "data"
+        ],
+        "key": [
+          "value"
+        ]
+      },
+      "key": [
+        "value"
+      ],
+      "verifies": [
+        "search terms entered in the mall"
+      ]
+    },
+    {
+      "id": "taodian.callbacks",
+      "app": "Taodian",
+      "kind": "container_json_files",
+      "glob": "/app/service/artifacts/emulator-5554/task_callbacks/*.json",
+      "key": [
+        "path"
+      ],
+      "caveats": [
+        "the task_callbacks folder is absent at baseline (empty result is normal)",
+        "files are named NoneType_callback_<host YYYYmmdd_HHMMSS>.json with our runner",
+        "the order callback (提交订单) fires at submit, before payment; the cart is not cleared",
+        "needs the MobileWorld server on port 6800"
+      ],
+      "verifies": [
+        "added to cart, cart items deleted, address saved / set default, order submitted (products, SKUs, address)"
+      ]
+    },
+    {
+      "id": "mastodon.statuses",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select s.id::text as id, a.username, s.text, s.spoiler_text, s.visibility, s.sensitive, s.in_reply_to_id::text as in_reply_to_id, s.reblog_of_id::text as reblog_of_id, s.deleted_at from statuses s join accounts a on a.id = s.account_id where a.domain is null",
+      "key": [
+        "id"
+      ],
+      "fields": {
+        "visibility": "0 public, 1 unlisted, 2 private, 3 direct"
+      },
+      "verifies": [
+        "post (text, CW, visibility), reply, boost, delete"
+      ]
+    },
+    {
+      "id": "mastodon.favourites",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select f.id::text as id, a.username, f.status_id::text as status_id from favourites f join accounts a on a.id = f.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "favourite"
+      ]
+    },
+    {
+      "id": "mastodon.bookmarks",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select b.id::text as id, a.username, b.status_id::text as status_id from bookmarks b join accounts a on a.id = b.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "bookmark"
+      ]
+    },
+    {
+      "id": "mastodon.follows",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select f.id::text as id, a.username, t.username as target from follows f join accounts a on a.id = f.account_id join accounts t on t.id = f.target_account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "follow / unfollow"
+      ]
+    },
+    {
+      "id": "mastodon.blocks_mutes",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select 'block:' || b.id as id, a.username, t.username as target from blocks b join accounts a on a.id = b.account_id join accounts t on t.id = b.target_account_id union all select 'mute:' || m.id, a.username, t.username from mutes m join accounts a on a.id = m.account_id join accounts t on t.id = m.target_account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "block / mute"
+      ]
+    },
+    {
+      "id": "mastodon.pins",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select p.id::text as id, a.username, p.status_id::text as status_id from status_pins p join accounts a on a.id = p.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "pin"
+      ]
+    },
+    {
+      "id": "mastodon.lists",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select l.id::text as id, a.username, l.title, (select coalesce(string_agg(t.username, ',' order by t.username), '') from list_accounts la join accounts t on t.id = la.account_id where la.list_id = l.id) as members from lists l join accounts a on a.id = l.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "list created / renamed, members"
+      ]
+    },
+    {
+      "id": "mastodon.reports",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select r.id::text as id, a.username, t.username as target, r.comment, r.category, r.status_ids::text as status_ids from reports r join accounts a on a.id = r.account_id join accounts t on t.id = r.target_account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "report"
+      ]
+    },
+    {
+      "id": "mastodon.profiles",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select id::text as id, username, display_name, note, fields::text as fields, locked, discoverable from accounts where domain is null",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "profile edited (display name, bio, fields, locked)"
+      ]
+    },
+    {
+      "id": "mattermost.posts",
+      "app": "Mattermost",
+      "kind": "psql",
+      "container": "mattermost-docker-postgres-1",
+      "user": "mmuser",
+      "db": "mattermost",
+      "query": "select p.id, u.username, c.name as channel, c.teamid, p.rootid, p.message, p.ispinned, p.fileids, p.editat, p.deleteat from posts p join users u on u.id = p.userid join channels c on c.id = p.channelid",
+      "key": [
+        "id"
+      ],
+      "caveats": [
+        "device user is harry",
+        "channel names repeat across teams: filter by teamid"
+      ],
+      "verifies": [
+        "message posted (channel, text, thread), edited, deleted, pinned, file attached"
+      ]
+    },
+    {
+      "id": "mattermost.channels",
+      "app": "Mattermost",
+      "kind": "psql",
+      "container": "mattermost-docker-postgres-1",
+      "user": "mmuser",
+      "db": "mattermost",
+      "query": "select id, teamid, name, displayname, type, header, purpose, deleteat from channels",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "channel created / renamed / archived, header, purpose"
+      ]
+    },
+    {
+      "id": "mattermost.members",
+      "app": "Mattermost",
+      "kind": "psql",
+      "container": "mattermost-docker-postgres-1",
+      "user": "mmuser",
+      "db": "mattermost",
+      "query": "select m.channelid || ':' || m.userid as id, c.name as channel, u.username, m.notifyprops::text as notifyprops from channelmembers m join channels c on c.id = m.channelid join users u on u.id = m.userid",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "joined / left channel, user added / removed, channel muted (notifyprops)"
+      ]
+    },
+    {
+      "id": "mattermost.reactions",
+      "app": "Mattermost",
+      "kind": "psql",
+      "container": "mattermost-docker-postgres-1",
+      "user": "mmuser",
+      "db": "mattermost",
+      "query": "select r.postid || ':' || r.userid || ':' || r.emojiname as id, u.username, r.postid, r.emojiname from reactions r join users u on u.id = r.userid where r.deleteat = 0",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "reaction added"
+      ]
+    },
+    {
+      "id": "mattermost.preferences",
+      "app": "Mattermost",
+      "kind": "psql",
+      "container": "mattermost-docker-postgres-1",
+      "user": "mmuser",
+      "db": "mattermost",
+      "query": "select p.userid || ':' || p.category || ':' || p.name as id, u.username, p.category, p.name, p.value from preferences p join users u on u.id = p.userid",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "post saved (flagged_post), channel favourited, display / notification settings"
+      ]
+    },
+    {
+      "id": "mattermost.status",
+      "app": "Mattermost",
+      "kind": "psql",
+      "container": "mattermost-docker-postgres-1",
+      "user": "mmuser",
+      "db": "mattermost",
+      "query": "select s.userid as id, u.username, s.status, s.manual from status s join users u on u.id = s.userid",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "user status set"
+      ],
+      "caveats": [
+        "no rows at baseline; harry gets an \"online\" row as soon as the app opens: take the before-snapshot after launch"
+      ]
+    },
+    {
+      "id": "mastodon.user_settings",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select a.username || ':' || k.key as id, a.username, k.key, k.value from users u join accounts a on a.id = u.account_id cross join lateral jsonb_each(coalesce(nullif(u.settings::text, '')::jsonb, '{}'::jsonb)) k0 cross join lateral (select k0.key as key, k0.value #>> '{}' as value where jsonb_typeof(k0.value) <> 'object' union all select k0.key || '.' || k1.key, k1.value from jsonb_each_text(case when jsonb_typeof(k0.value) = 'object' then k0.value else '{}'::jsonb end) k1) k",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "per-account preferences stored in users.settings, one row per key (flat dotted keys, e.g. default_privacy, default_sensitive, web.reblog_modal, web.trends); keys at their default are absent"
+      ]
+    },
+    {
+      "id": "mastodon.user_locale",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select u.id::text as id, a.username, u.locale, u.chosen_languages::text as chosen_languages from users u join accounts a on a.id = u.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "interface language (locale), language filter of public timelines (chosen_languages)"
+      ]
+    },
+    {
+      "id": "mastodon.filters",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select f.id::text as id, a.username, f.phrase as title, f.context::text as context, case f.action when 0 then 'warn' when 1 then 'hide' when 2 then 'blur' else f.action::text end as action, f.expires_at::text as expires_at, (select coalesce(string_agg(k.keyword, ',' order by k.keyword), '') from custom_filter_keywords k where k.custom_filter_id = f.id) as keywords from custom_filters f join accounts a on a.id = f.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "keyword filters (title, keywords, warn / hide, context, expiry) per account"
+      ]
+    },
+    {
+      "id": "mastodon.aliases",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select x.id::text as id, a.username, x.acct from account_aliases x join accounts a on a.id = x.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "account aliases (moving from another account)"
+      ]
+    },
+    {
+      "id": "mastodon.oauth_apps",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select o.id::text as id, a.username, o.name, o.scopes from oauth_applications o join users u on u.id = o.owner_id join accounts a on a.id = u.account_id where o.owner_type = 'User'",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "applications created under Development (name, scopes, owner)"
+      ]
+    },
+    {
+      "id": "mastodon.featured_tags",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select f.id::text as id, a.username, t.name as tag from featured_tags f join accounts a on a.id = f.account_id join tags t on t.id = f.tag_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "featured hashtags on the profile"
+      ]
+    },
+    {
+      "id": "mastodon.tag_follows",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select f.id::text as id, a.username, t.name as tag from tag_follows f join accounts a on a.id = f.account_id join tags t on t.id = f.tag_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "followed hashtags"
+      ]
+    },
+    {
+      "id": "mastodon.invites",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select i.id::text as id, a.username, i.code, i.max_uses, i.uses, i.expires_at::text as expires_at, i.autofollow, i.comment from invites i join users u on u.id = i.user_id join accounts a on a.id = u.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "invite links (max uses, expiry, auto-follow)"
+      ]
+    },
+    {
+      "id": "mastodon.cleanup_policy",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select p.id::text as id, a.username, p.enabled, p.min_status_age, p.keep_direct, p.keep_pinned, p.keep_polls, p.keep_media, p.keep_self_fav, p.keep_self_bookmark, p.min_favs, p.min_reblogs from account_statuses_cleanup_policies p join accounts a on a.id = p.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "automated post deletion policy"
+      ]
+    },
+    {
+      "id": "mattermost.files",
+      "app": "Mattermost",
+      "kind": "psql",
+      "container": "mattermost-docker-postgres-1",
+      "user": "mmuser",
+      "db": "mattermost",
+      "query": "select f.id, u.username, f.postid, f.name, f.extension, f.size, f.deleteat from fileinfo f left join users u on u.id = f.creatorid",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "file uploaded to a post (name, extension, size, uploader, post id)"
+      ]
+    },
+    {
+      "id": "mastodon.lists_policy",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select l.id::text as id, a.username, l.title, l.replies_policy, l.exclusive, (select coalesce(string_agg(t.username, ',' order by t.username), '') from list_accounts la join accounts t on t.id = la.account_id where la.list_id = l.id) as members from lists l join accounts a on a.id = l.account_id",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "list title, reply policy (replies_policy), exclusive flag, members"
+      ]
+    },
+    {
+      "id": "mastodon.mentions",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select m.id::text as id, s.id::text as status_id, sa.username as author, t.username as target, t.domain as target_domain, m.silent from mentions m join statuses s on s.id = m.status_id join accounts sa on sa.id = s.account_id join accounts t on t.id = m.account_id where sa.domain is null",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "accounts @mentioned (resolved) by a local post"
+      ]
+    },
+    {
+      "id": "mastodon.polls",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select p.id::text as id, a.username, p.status_id::text as status_id, array_to_json(p.options)::text as options, p.multiple, p.hide_totals, p.votes_count, p.voters_count, p.expires_at::text as expires_at, p.created_at::text as created_at, round(extract(epoch from (p.expires_at - p.created_at)))::bigint as duration_s from polls p join accounts a on a.id = p.account_id where a.domain is null",
+      "key": [
+        "id"
+      ],
+      "fields": {
+        "options": "JSON array text, in order",
+        "duration_s": "expires_at - created_at in seconds (1 day 86400, 1 week 604800)"
+      },
+      "verifies": [
+        "poll posted (options, single / multiple choice, duration), poll options edited"
+      ],
+      "caveats": [
+        "the status of a poll is in mastodon.statuses (status_id); editing a post with a poll may replace the poll row (new id): check by status_id"
+      ]
+    },
+    {
+      "id": "mastodon.media",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select m.id::text as id, a.username, m.status_id::text as status_id, m.type, m.file_file_name, m.file_content_type, m.file_file_size, m.description from media_attachments m join accounts a on a.id = m.account_id where a.domain is null",
+      "key": [
+        "id"
+      ],
+      "fields": {
+        "type": "0 image, 1 gifv, 2 video, 4 audio",
+        "status_id": "null while uploaded but not yet posted",
+        "description": "ALT text"
+      },
+      "verifies": [
+        "media attached to a post (count, type), ALT description written / edited"
+      ],
+      "caveats": [
+        "the image content is not readable; only count / type / size / description"
+      ]
+    },
+    {
+      "id": "mastodon.profile_images",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select id::text as id, username, avatar_file_name, avatar_file_size, avatar_content_type, avatar_updated_at::text as avatar_updated_at, header_file_name, header_file_size, header_content_type, header_updated_at::text as header_updated_at from accounts where domain is null",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "avatar / header image changed (file name, size and updated_at change)"
+      ],
+      "caveats": [
+        "which photo was used is not readable (Mastodon re-encodes it); check only that it changed / was set"
+      ]
+    },
+    {
+      "id": "mastodon.status_tags",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select st.status_id::text || ':' || st.tag_id::text as id, st.status_id::text as status_id, a.username, t.name as tag from statuses_tags st join statuses s on s.id = st.status_id join accounts a on a.id = s.account_id join tags t on t.id = st.tag_id where a.domain is null",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "hashtags of a local post (one row per post and tag)"
+      ]
+    },
+    {
+      "id": "settings.wallpaper",
+      "app": "Settings",
+      "kind": "files",
+      "dirs": [
+        "/data/system/users/0"
+      ],
+      "key": [
+        "path"
+      ],
+      "fields": {
+        "size": "bytes",
+        "mtime": "epoch_s"
+      },
+      "verifies": [
+        "wallpaper set (home: /data/system/users/0/wallpaper and wallpaper_orig added / changed; lock screen: wallpaper_lock*; wallpaper_info.xml mtime changes)"
+      ],
+      "caveats": [
+        "lists every file of /data/system/users/0 (12 on atlas_base, incl. settings_*.xml that change with any setting): rules must name the wallpaper paths; never guard this source with others_untouched",
+        "atlas_base has no wallpaper file (default wallpaper): setting one adds the rows"
+      ]
+    },
+    {
+      "id": "mastodon.status_edits",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select e.id::text as id, a.username, e.status_id::text as status_id, e.text, e.spoiler_text, array_to_json(e.ordered_media_attachment_ids)::text as media_ids, array_to_json(e.media_descriptions)::text as media_descriptions, array_to_json(e.poll_options)::text as poll_options, e.created_at::text as created_at from status_edits e join accounts a on a.id = e.account_id where a.domain is null",
+      "key": [
+        "id"
+      ],
+      "verifies": [
+        "a local post was edited (one row per version: the original and every saved edit), with its text, media ALT descriptions and poll options at that version"
+      ],
+      "caveats": [
+        "the first edit of a post adds 2 rows (the original version and the edit)"
+      ]
+    },
+    {
+      "id": "mastodon.filter_ttl",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select f.id::text as id, a.username, f.phrase as title, case when f.expires_at is null then null else round(extract(epoch from (f.expires_at - f.created_at)))::bigint end as ttl_s from custom_filters f join accounts a on a.id = f.account_id",
+      "key": [
+        "id"
+      ],
+      "fields": {
+        "ttl_s": "expiry chosen at creation in seconds (1800, 3600, 21600, 43200, 86400, 604800); null = never"
+      },
+      "verifies": [
+        "keyword filter expiry (expires in N)"
+      ]
+    },
+    {
+      "id": "mastodon.invite_ttl",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select i.id::text as id, a.username, i.max_uses, i.autofollow, case when i.expires_at is null then null else round(extract(epoch from (i.expires_at - i.created_at)))::bigint end as ttl_s from invites i join users u on u.id = i.user_id join accounts a on a.id = u.account_id",
+      "key": [
+        "id"
+      ],
+      "fields": {
+        "ttl_s": "expiry chosen at creation in seconds (1800, 3600, 21600, 43200, 86400, 604800); null = never",
+        "max_uses": "null = no limit"
+      },
+      "verifies": [
+        "invite link: max uses, expiry (expires after N), auto-follow"
+      ]
+    },
+    {
+      "id": "mastodon.user_langs",
+      "app": "Mastodon",
+      "kind": "psql",
+      "container": "mastodon-docker-db-1",
+      "user": "postgres",
+      "db": "mastodon",
+      "query": "select u.id::text as id, a.username, u.locale, array_to_string(u.chosen_languages, ',') as chosen_csv from users u join accounts a on a.id = u.account_id",
+      "key": [
+        "id"
+      ],
+      "fields": {
+        "chosen_csv": "timeline language filter as 'de,fr' (null = all languages)"
+      },
+      "verifies": [
+        "interface language (locale), timeline language filter as a comma list"
+      ]
+    }
+  ]
+}

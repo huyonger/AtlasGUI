@@ -1,0 +1,1676 @@
+[
+  {
+    "id": "e4oxny879pbybcq931mdogedjh",
+    "channel": "town-square",
+    "username": "admin",
+    "message": "admin joined the team."
+  },
+  {
+    "id": "km4zsywnkift8bxoidusgz49zw",
+    "channel": "off-topic",
+    "username": "admin",
+    "message": "admin joined the channel."
+  },
+  {
+    "id": "pd3jyxm4fbfgfyth5ekqwq5kbc",
+    "channel": "off-topic",
+    "username": "admin",
+    "message": "Hi all, welcome to our mattermost!\n"
+  },
+  {
+    "id": "8nwkrzz1fiyh7rr3i8uiwnfp6c",
+    "channel": "r3jfokko9t8cupcnza6nuk7ssr__r3jfokko9t8cupcnza6nuk7ssr",
+    "username": "admin",
+    "message": "todo: set up the server\n"
+  },
+  {
+    "id": "e3wp9jxx5pn67drr9zt9fwyxdc",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Perfect. We should schedule a proper handoff meeting - maybe Monday? I'll check calendars."
+  },
+  {
+    "id": "7m755zktg7f9jnpk74othjq6io",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Perfect. We should schedule a proper handoff meeting - maybe Monday?"
+  },
+  {
+    "id": "qu7dc3o6q7rf8ewh951uhppnac",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Perfect. We should schedule a proper handoff meeting - maybe Monday? @harry help use schedule a meeting"
+  },
+  {
+    "id": "wxoyotourjymukqakgnehmfbsr",
+    "channel": "ai-research",
+    "username": "arjun",
+    "message": "Shipping a minor fix for the action planner; reduces hallucinated clicks by ~12%."
+  },
+  {
+    "id": "uhzsjjac9pn3fkzkqii414695w",
+    "channel": "product",
+    "username": "arjun",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "fxsy8ubsyjbp5rksdthsxxojpy",
+    "channel": "engineering",
+    "username": "arjun",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "5txc13aqg38spjg53ngb9m4t7w",
+    "channel": "announcements",
+    "username": "lina",
+    "message": "#standup Quick update: trained the VLM on new GUI trajectories; +3% success on calendar booking. (batch 1)"
+  },
+  {
+    "id": "p9rpaz6b8tn8uf5yinc93xrpoh",
+    "channel": "random",
+    "username": "harry",
+    "message": "Drafting the product spec for the onboarding flow; need eyes from eng and UX."
+  },
+  {
+    "id": "jiw5fftzhjn49nu9fsmq6hgkce",
+    "channel": "random",
+    "username": "harry",
+    "message": "Bug: agent forgets last window after OS notification; suspect focus event handling."
+  },
+  {
+    "id": "8npob1ad93fwtxnhtkop9h3h4y",
+    "channel": "product",
+    "username": "nina",
+    "message": "Infra note: bumped Postgres + tuned autovacuum; write lag down from 120ms to 35ms."
+  },
+  {
+    "id": "o68t8smdofgfudpyioz6k53xny",
+    "channel": "random",
+    "username": "oliver",
+    "message": "Can someone review the Helm chart change? introduces HPA based on queue depth. (batch 20)"
+  },
+  {
+    "id": "nojei7sdnffejrihg8ft6rccse",
+    "channel": "devops",
+    "username": "chen",
+    "message": "Exploring GRPO rewards for tool-use correctness. Early signs are promising."
+  },
+  {
+    "id": "6y6m7dw7xtbnumtfmznydcsxkh",
+    "channel": "engineering",
+    "username": "harry",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success. (batch 12)"
+  },
+  {
+    "id": "87oz93fgxpy6mqd4j6i7cy86jh",
+    "channel": "random",
+    "username": "harry",
+    "message": "Design review at 3pm: new sidebar for run history & traces."
+  },
+  {
+    "id": "hxr5bpymmprn7mh73q8r1dub9a",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "Good call. I'll start documenting everything and prepare a handoff doc. Let's loop Alex in next week."
+  },
+  {
+    "id": "7eibpgehb7ygbczoq5wxyi964c",
+    "channel": "ai-research",
+    "username": "lina",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "he85bbnrwbdidgdhhgapdoocfc",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Perfect. We should schedule a proper handoff meeting - maybe Monday? \n\n"
+  },
+  {
+    "id": "i35qyo9797nmzxcpbhiihfjjsw",
+    "channel": "fiqj7u8szpbw3dfgeknqt74rsr__r3jfokko9t8cupcnza6nuk7ssr",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @admin! Please take a few moments to help us improve your experience with Mattermost."
+  },
+  {
+    "id": "7dry9ciacb8f9rnmww146qis3o",
+    "channel": "1hx8frqxjfdhuqzkp4yt511sho__fiqj7u8szpbw3dfgeknqt74rsr",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @alex! Can you spare a minute or two to tell me how do you like Mattermost so far? What do you like so far? Is there anything confusing or that you wish was better or different? This feedback will go to the Product team to help make improvements so any feedback is welcome!"
+  },
+  {
+    "id": "eqfgqqwkrig5tn8b7j6csnbphe",
+    "channel": "budget-approvals-q4",
+    "username": "alex",
+    "message": "sofia added to the channel by alex."
+  },
+  {
+    "id": "h5t5u37pdbfsbg6uf4msdkxd3a",
+    "channel": "budget-approvals-q4",
+    "username": "alex",
+    "message": "mike added to the channel by alex."
+  },
+  {
+    "id": "8p444os6ejrxxcs6nhtbihbdih",
+    "channel": "budget-approvals-q4",
+    "username": "alex",
+    "message": "sam added to the channel by alex."
+  },
+  {
+    "id": "zfpa5655c78z7bwhi9xg485r1o",
+    "channel": "budget-approvals-q4",
+    "username": "alex",
+    "message": "# 💰 Q4 Budget Approval Pipeline\n\n**Approval Thresholds:**\n- Requests ≤ $50,000: Standard manager approval\n- Requests > $50,000: Executive approval required\n\n**ROI Calculation Formula:**\n$NPV = \\sum_{t=1}^{n} \\frac{CF_t}{(1+r)^t} - I_0$\n\n$ROI = \\frac{NPV - I_0}{I_0} \\times 100\\%$\n\nWhere:\n- $CF_t$ = Cash flow at time t\n- $r$ = Discount rate (10%)\n- $I_0$ = Initial investment"
+  },
+  {
+    "id": "sbha7gk9bpduxbspazm1yno3bw",
+    "channel": "6fx9rzfnhiy1beesjr61xqu9ec__fiqj7u8szpbw3dfgeknqt74rsr",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @sofia! Please take a few moments to help us improve your experience with Mattermost."
+  },
+  {
+    "id": "fd1o593ttffhifz1emuginka3o",
+    "channel": "budget-approvals-q4",
+    "username": "sofia",
+    "message": "#### 🔧 Engineering Department Request\n\n| Item | Amount |\n|------|--------|\n| Cloud Infrastructure | $45,000 |\n| Developer Tools | $25,000 |\n| Training | $15,000 |\n| **Total** | **$85,000** |\n\n**NPV Analysis** (r = 10%, n = 3 years):\nNPV = 127500\n\n$ROI = \\frac{127500 - 85000}{85000} \\times 100 = 50\\%$\n\n🚀 **Projected ROI: 50%**\n- *Requires Executive Approval*"
+  },
+  {
+    "id": "8r4xckzq4trw7rwpxtecb9b5qh",
+    "channel": "5kk6i6dps7dq3cxaahim3cwb1r__fiqj7u8szpbw3dfgeknqt74rsr",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @mike! Please take a few moments to help us improve your experience with Mattermost."
+  },
+  {
+    "id": "e9ca9ofp9fn9fcqamd6fsspj6w",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Perfect. We should schedule a proper handoff meeting - maybe Monday?"
+  },
+  {
+    "id": "8k7pff3kofndmd8rhijw1xx1aw",
+    "channel": "ai-research",
+    "username": "sam",
+    "message": "Can someone review the Helm chart change? introduces HPA based on queue depth."
+  },
+  {
+    "id": "6u3o3jmkqpnupxi3sowj6xpcba",
+    "channel": "announcements",
+    "username": "oliver",
+    "message": "Benchmark: Qwen-32B-instruct baseline vs our fine-tune; logging results in Weights & Biases. (batch 13)"
+  },
+  {
+    "id": "q1iiqx18bb8npdoiocr7ki5t1r",
+    "channel": "ai-research",
+    "username": "harry",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success."
+  },
+  {
+    "id": "h551w8bhbiynbdgqwa1icwbq9w",
+    "channel": "engineering",
+    "username": "oliver",
+    "message": "Bug: agent forgets last window after OS notification; suspect focus event handling."
+  },
+  {
+    "id": "spa8b7thtbyoiq8e4y1rq4ofwy",
+    "channel": "1hx8frqxjfdhuqzkp4yt511sho__fiqj7u8szpbw3dfgeknqt74rsr",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @alex! Please take a few moments to help us improve your experience with Mattermost."
+  },
+  {
+    "id": "cj1fgq8oj3db5yeq4dy9qfomoh",
+    "channel": "budget-approvals-q4",
+    "username": "alex",
+    "message": "alex joined the channel."
+  },
+  {
+    "id": "sertiy1ptjg4ub1zwqdomcpkzc",
+    "channel": "budget-approvals-q4",
+    "username": "alex",
+    "message": "harry added to the channel by alex."
+  },
+  {
+    "id": "sgt6d76up3rh5qmyn384banzuw",
+    "channel": "6fx9rzfnhiy1beesjr61xqu9ec__fiqj7u8szpbw3dfgeknqt74rsr",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @sofia! Can you spare a minute or two to tell me how do you like Mattermost so far? What do you like so far? Is there anything confusing or that you wish was better or different? This feedback will go to the Product team to help make improvements so any feedback is welcome!"
+  },
+  {
+    "id": "u8sd9hagzfyc9k5ikx8sm3t79a",
+    "channel": "5kk6i6dps7dq3cxaahim3cwb1r__fiqj7u8szpbw3dfgeknqt74rsr",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @mike! Can you spare a minute or two to tell me how do you like Mattermost so far? What do you like so far? Is there anything confusing or that you wish was better or different? This feedback will go to the Product team to help make improvements so any feedback is welcome!"
+  },
+  {
+    "id": "pudm999zz383886gxsmwzysbze",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "TICKET-502 [Medium]: API rate limiting too aggressive."
+  },
+  {
+    "id": "iw64dqsg7fdotykn5d8sad8h3c",
+    "channel": "support-tickets",
+    "username": "sofia",
+    "message": "TICKET-503 [Low]: Date picker shows wrong timezone."
+  },
+  {
+    "id": "e3ucbdfx7jguxdr6i53qdjee9o",
+    "channel": "support-tickets",
+    "username": "sofia",
+    "message": "@alex Verified TICKET-491, looks good!"
+  },
+  {
+    "id": "bo7gmgco3fgwme3neggpzm7w3o",
+    "channel": "support-tickets",
+    "username": "sofia",
+    "message": "TICKET-504 [Medium]: Notification badge count off by one."
+  },
+  {
+    "id": "tj8179dfpiry8j3jxmfsnjh8ow",
+    "channel": "support-tickets",
+    "username": "mike",
+    "message": "TICKET-505 [Low]: Help docs link returns 404."
+  },
+  {
+    "id": "com5684ph78fpjpi8zdn9w6aio",
+    "channel": "support-tickets",
+    "username": "mike",
+    "message": "EOD update: TICKET-493 fixed, was a misconfigured SMTP relay."
+  },
+  {
+    "id": "5umtqx43s7nkjjdmo5tx7rdw3h",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "Great work everyone! See you at the 3pm review."
+  },
+  {
+    "id": "hzkq9x539brwuxcxuanx8cr8kw",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "TICKET-506 [Low]: Cookie consent banner overlaps on mobile."
+  },
+  {
+    "id": "w35q9uxgwjg98jqioeehrmr73e",
+    "channel": "budget-approvals-q4",
+    "username": "mike",
+    "message": "#### 📣 Marketing Department Request\n\n| Item | Amount |\n|------|--------|\n| Ad Campaigns | $35,000 |\n| Brand Refresh | $18,000 |\n| Analytics Tools | $9,000 |\n| **Total** | **$62,000** |\n\n**NPV Analysis** (r = 10%, n = 3 years):\nNPV = 77500\n\n$ROI = \\frac{77500 - 62000}{62000} \\times 100 = 25\\%$\n\n📈 **Projected ROI: 25%**\n- *Requires Executive Approval*"
+  },
+  {
+    "id": "swbagyzu6p8h78jatozc863wte",
+    "channel": "budget-approvals-q4",
+    "username": "mike",
+    "message": "@sofia The engineering ROI looks very promising! What's the payback period?"
+  },
+  {
+    "id": "iizr5kh4xjrnmkmkbwb6rwawpy",
+    "channel": "fiqj7u8szpbw3dfgeknqt74rsr__xhkus5186j8a7ktzoot3t6ghfw",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @sam! Please take a few moments to help us improve your experience with Mattermost."
+  },
+  {
+    "id": "6izpjzw1sbf88p6ino1dzszisw",
+    "channel": "p11jse4oa3biikeeefcuggns9o__xhkus5186j8a7ktzoot3t6ghfw",
+    "username": "harry",
+    "message": "hi sam"
+  },
+  {
+    "id": "atnrgsreefgq5gh4o1kpfsog1h",
+    "channel": "fiqj7u8szpbw3dfgeknqt74rsr__xhkus5186j8a7ktzoot3t6ghfw",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @sam! Can you spare a minute or two to tell me how do you like Mattermost so far? What do you like so far? Is there anything confusing or that you wish was better or different? This feedback will go to the Product team to help make improvements so any feedback is welcome!"
+  },
+  {
+    "id": "brm4pffqpir8tcnbe43o3dwsgh",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "harry joined the channel."
+  },
+  {
+    "id": "pmbig39iuffiixmhrgx3njnmje",
+    "channel": "ai-research",
+    "username": "mike",
+    "message": "Latency target for MVP is < 1.5s perceived; perf budget doc updated."
+  },
+  {
+    "id": "bazn7486b3yyuqe868kyna94ny",
+    "channel": "engineering",
+    "username": "mike",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states. (batch 6)"
+  },
+  {
+    "id": "8xnhnczp87yptpor7hd9ab36nr",
+    "channel": "product",
+    "username": "harry",
+    "message": "Bug: agent forgets last window after OS notification; suspect focus event handling."
+  },
+  {
+    "id": "jzya8xs8gpyz3xtkjy7axx7bcw",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "Excited to work on this! I'm thinking we start with AST parsing + embedding-based retrieval."
+  },
+  {
+    "id": "c68g1oobmtfuzpkrsfzfiwukxy",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Kicking off Phoenix! Goal: ship an AI coding assistant that understands full repo context."
+  },
+  {
+    "id": "dhof19q37ibutj1fcmob3xfbsw",
+    "channel": "budget-approvals-q4",
+    "username": "alex",
+    "message": "#### ⚙️ Operations Department Request\n\n| Item | Amount |\n|------|--------|\n| Supply Chain Software | $40,000 |\n| Warehouse Automation | $28,000 |\n| Process Optimization | $10,000 |\n| **Total** | **$78,000** |\n\n**NPV Analysis** (r = 10%, n = 3 years):\nNPV = 93600\n\n$ROI = \\frac{93600 - 78000}{78000} \\times 100 = 20\\%$\n\n📊 **Projected ROI: 20%**\n- *Requires Executive Approval*"
+  },
+  {
+    "id": "8ehgpd5x5tb18k8736x5u94wsr",
+    "channel": "budget-approvals-q4",
+    "username": "alex",
+    "message": "@sofia Payback period is approximately 18 months for engineering."
+  },
+  {
+    "id": "hk8jxn6u6p8ctdxi7gq1313uic",
+    "channel": "budget-approvals-q4",
+    "username": "sofia",
+    "message": "#### 🔬 Research Department Request\n\n| Item | Amount |\n|------|--------|\n| Lab Equipment | $25,000 |\n| Research Materials | $12,000 |\n| Publications | $8,000 |\n| **Total** | **$45,000** |\n\n**NPV Analysis** (r = 10%, n = 3 years):\nNPV = 58500\n\n$ROI = \\frac{58500 - 45000}{45000} \\times 100 = 30\\%$\n\n📈 **Projected ROI: 30%**\n- *Standard Approval*"
+  },
+  {
+    "id": "nhpgxsr11fyu3b3tmo3tcx9q8h",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "NEW Feedback: The onboarding tutorial was very helpful."
+  },
+  {
+    "id": "uf5z3intwtym9paquddwn3dbie",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "NEW Feedback: Login page crashes on Android 10"
+  },
+  {
+    "id": "9846hm5tp3b37rd5335jg5xdga",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "NEW Feedback: Fast checkout process, very impressed!"
+  },
+  {
+    "id": "akj69dpr1tdbufann9anqiq7ew",
+    "channel": "customer-feedback",
+    "username": "alex",
+    "message": "NEW Feedback: Easy to navigate, intuitive design."
+  },
+  {
+    "id": "6sgeobm3z7nw3xkyywbbi3ha3r",
+    "channel": "customer-feedback",
+    "username": "mike",
+    "message": "NEW Feedback: Love the notification customization options."
+  },
+  {
+    "id": "dtt8kikanpg9jbhc3yfpezwx6e",
+    "channel": "customer-feedback",
+    "username": "mike",
+    "message": "NEW Feedback: Cannot export reports to PDF"
+  },
+  {
+    "id": "4a3hf96tjtytmk75uipuaoa96h",
+    "channel": "customer-feedback",
+    "username": "mike",
+    "message": "NEW Feedback: The new font is very readable. Thanks!"
+  },
+  {
+    "id": "d48bt61w6i8bjk6qmqpr5e5csh",
+    "channel": "customer-feedback",
+    "username": "mike",
+    "message": "NEW Feedback: Syncs perfectly across all my devices."
+  },
+  {
+    "id": "zeh9rwk7qjym5yznimw8r1uxwc",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "alex joined the channel."
+  },
+  {
+    "id": "z47o86xkntnipg9c44ssti3kwe",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "Good call. I'll start documenting everything and prepare a handoff doc. Let's loop Alex in next week."
+  },
+  {
+    "id": "uer5uq9zrfbb7y15mpqmoocsur",
+    "channel": "budget-approvals-q4",
+    "username": "sam",
+    "message": "#### 👥 HR Department Request\n\n| Item | Amount |\n|------|--------|\n| Recruitment Platform | $20,000 |\n| Employee Wellness | $10,000 |\n| Training Programs | $5,000 |\n| **Total** | **$35,000** |\n\n**NPV Analysis** (r = 10%, n = 3 years):\nNPV = 42000\n\n$ROI = \\frac{42000 - 35000}{35000} \\times 100 = 20\\%$\n\n📊 **Projected ROI: 20%**\n- *Standard Approval*"
+  },
+  {
+    "id": "ztg7kdfn4fd5pgh63z33mzea1r",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "sofia joined the channel."
+  },
+  {
+    "id": "6dbex7f937bh8pfsk35b4z8jna",
+    "channel": "p11jse4oa3biikeeefcuggns9o__xhkus5186j8a7ktzoot3t6ghfw",
+    "username": "sam",
+    "message": "Hi harry, here's the signed contract. Please send it to our legal"
+  },
+  {
+    "id": "a9bcri7q8prfi8kamo7jxjmn4c",
+    "channel": "fiqj7u8szpbw3dfgeknqt74rsr__p11jse4oa3biikeeefcuggns9o",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @harry! Can you spare a minute or two to tell me how do you like Mattermost so far? What do you like so far? Is there anything confusing or that you wish was better or different? This feedback will go to the Product team to help make improvements so any feedback is welcome!"
+  },
+  {
+    "id": "mwoa4ep5z7fk7nyj94e99tr9xo",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "sam added to the channel by harry."
+  },
+  {
+    "id": "s136udeki3d9xyuafj6mg1oobe",
+    "channel": "random",
+    "username": "oliver",
+    "message": "We should add a small knowledge base for app-specific hints (e.g., Gmail shortcuts)."
+  },
+  {
+    "id": "zijtjxhb938i5ecopd13rw7xaa",
+    "channel": "ai-research",
+    "username": "nina",
+    "message": "We hit memory spikes on A100s with batch=8; lowering to 6 stabilizes runs."
+  },
+  {
+    "id": "dxg5xzyaztgtiqgfxh93sittsy",
+    "channel": "devops",
+    "username": "yuki",
+    "message": "Shipping a minor fix for the action planner; reduces hallucinated clicks by ~12%."
+  },
+  {
+    "id": "y356kqqtzpri9nkkkyjhgnse7a",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Excellent. I'm adding support for multi-turn conversations with code context persistence."
+  },
+  {
+    "id": "8un6wdwq8pnadn7cdwq3449jsa",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "harry added to the channel by sofia."
+  },
+  {
+    "id": "6cfbnczhp385trefub1puic75c",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "alex added to the channel by sofia."
+  },
+  {
+    "id": "pb8stcf93bdimfu4b8ft7t9m8a",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "mike added to the channel by sofia."
+  },
+  {
+    "id": "18hb93sndprhbmuiuy9q6ozjow",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "NEW Feedback: Love the new dark mode! Great job team. ⭐⭐⭐⭐⭐"
+  },
+  {
+    "id": "ikh3dkezh7rgpbx5dge4bd3abr",
+    "channel": "customer-feedback",
+    "username": "alex",
+    "message": "NEW Feedback: App loads quickly on my iPhone 15."
+  },
+  {
+    "id": "wxuakrbx6frhpgjafz18tcb46a",
+    "channel": "customer-feedback",
+    "username": "alex",
+    "message": "NEW Feedback: Billing dashboard is confusing"
+  },
+  {
+    "id": "oykp4yu3wpn8bqonnb13kywbec",
+    "channel": "customer-feedback",
+    "username": "alex",
+    "message": "NEW Feedback: Customer support was very responsive."
+  },
+  {
+    "id": "pddgsbsshi8t7cpxe7i8fbux5w",
+    "channel": "customer-feedback",
+    "username": "alex",
+    "message": "NEW Feedback: The new search feature is amazing!"
+  },
+  {
+    "id": "3g39k37ztf8cjgh43wfcu1zjhy",
+    "channel": "customer-feedback",
+    "username": "mike",
+    "message": "NEW Feedback: Great value for the price!"
+  },
+  {
+    "id": "bjrbg6xmxfr5jmg47d631y3g4c",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "NEW Feedback: The widget on home screen is super useful."
+  },
+  {
+    "id": "6qzdos6ms38pjq33aseerkb51h",
+    "channel": "customer-feedback",
+    "username": "sofia",
+    "message": "NEW Feedback: Smooth animations throughout the app."
+  },
+  {
+    "id": "uxigzcs5hbgtpxba61mitk4gro",
+    "channel": "project-updates",
+    "username": "sam",
+    "message": "sam joined the channel."
+  },
+  {
+    "id": "azjbft6a3j8o3g6uu14mssz7dh",
+    "channel": "project-updates",
+    "username": "sam",
+    "message": "harry added to the channel by sam."
+  },
+  {
+    "id": "pe3u937deffu8e7sy678awoazh",
+    "channel": "project-updates",
+    "username": "sam",
+    "message": "Hey team! Quick update on our project timeline."
+  },
+  {
+    "id": "faekctk8ytnqjxt1kwtnfnuqye",
+    "channel": "project-updates",
+    "username": "sam",
+    "message": "Reminder: The deadline for API Documentation Review is 2025-10-23. Please make sure all endpoints are documented by then."
+  },
+  {
+    "id": "fxpuoy99378uuf14qirye5tg4y",
+    "channel": "project-updates",
+    "username": "sam",
+    "message": "Important milestone: Frontend MVP Launch scheduled for 2025-10-28. Let's make sure we're ready!"
+  },
+  {
+    "id": "rhrkhto3fbn7fyexse7khqb93c",
+    "channel": "project-updates",
+    "username": "sam",
+    "message": "Don't forget - Security Audit Completion deadline is 2025-11-02. We need all vulnerabilities addressed by then."
+  },
+  {
+    "id": "58qqxw9ud7rziyuh4cwm5g739h",
+    "channel": "project-updates",
+    "username": "sam",
+    "message": "Final reminder: Beta Testing Phase Start milestone is 2025-11-07. @harry please coordinate with QA team."
+  },
+  {
+    "id": "a6ogsyieo3885pfd551a1cs45h",
+    "channel": "p11jse4oa3biikeeefcuggns9o__xhkus5186j8a7ktzoot3t6ghfw",
+    "username": "sam",
+    "message": "Add the **tracking code** in the subject when emailing: `TT-POC-2025-BLPINE-042`"
+  },
+  {
+    "id": "eq1k4xkxapf88q5g999fugkpzy",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "chen added to the channel by harry."
+  },
+  {
+    "id": "sw1ind5ttp8k9cm319xydg36rr",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "mike added to the channel by harry."
+  },
+  {
+    "id": "9t5bomj5p7g1tfz61gfn5bxzuh",
+    "channel": "random",
+    "username": "sofia",
+    "message": "Security: rotated API keys; check 1Password vault for updated entries. (batch 2)"
+  },
+  {
+    "id": "n94kcys857yxm83jqb5k9k4d3e",
+    "channel": "product",
+    "username": "chen",
+    "message": "Exploring GRPO rewards for tool-use correctness. Early signs are promising."
+  },
+  {
+    "id": "hcr5eqft5ty79mbcqqhfc7rp8w",
+    "channel": "ai-research",
+    "username": "lina",
+    "message": "Added retry policy to the web driver. Flaky tests look much better on CI."
+  },
+  {
+    "id": "4h1qmekbf7rbzp1j1gqs6itgsa",
+    "channel": "devops",
+    "username": "sam",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success. (batch 15)"
+  },
+  {
+    "id": "n644xubuht85xmdunzq98ut6ue",
+    "channel": "engineering",
+    "username": "nina",
+    "message": "Infra note: bumped Postgres + tuned autovacuum; write lag down from 120ms to 35ms."
+  },
+  {
+    "id": "nx3ybrz9qbfqfcdbk3t81yh7oc",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "Update: indexer working for Python & JS. Average indexing time: 2.3s for 10k LOC repo."
+  },
+  {
+    "id": "mwfhbm3mebg6xebq83jgwhqmsh",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "harry added to the channel by alex."
+  },
+  {
+    "id": "ibkpb5jn43gd9n4t64ezpxdthy",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "sofia added to the channel by alex."
+  },
+  {
+    "id": "8m5qyqaf3py7zbqaoeygq8bunh",
+    "channel": "fiqj7u8szpbw3dfgeknqt74rsr__r3jfokko9t8cupcnza6nuk7ssr",
+    "username": "feedbackbot",
+    "message": ":wave: Hey @admin! Can you spare a minute or two to tell me how do you like Mattermost so far? What do you like so far? Is there anything confusing or that you wish was better or different? This feedback will go to the Product team to help make improvements so any feedback is welcome!"
+  },
+  {
+    "id": "rqux4gha5fg47n349t5aqca9nw",
+    "channel": "engineering",
+    "username": "sofia",
+    "message": "Reminder: oncall schedule rotates this Friday; please check PagerDuty."
+  },
+  {
+    "id": "3mpyg9izabnktqg36czyrb8sdo",
+    "channel": "product",
+    "username": "lina",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "bfw9b7fq9trb9gnai6focc88ny",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Understood. Alex Rivera would be perfect for this - strong backend skills and knows LLM infra well."
+  },
+  {
+    "id": "sqrethapb7fdxjs88a6gb985uw",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "FYI - I'll be transitioning off Phoenix soon to focus on the GUI agent work. We should find someone to take over."
+  },
+  {
+    "id": "8t7hjnn7fbd88xscpt6z1es8xc",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "mike added to the channel by alex."
+  },
+  {
+    "id": "okhummzbpiy6mxnkoabftc9q4o",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "sam added to the channel by alex."
+  },
+  {
+    "id": "q7pqfp5kgibcfnbior4di71w6y",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "TICKET-490 [Low]: Footer links not aligned on Safari."
+  },
+  {
+    "id": "cbqipwehhjd9ibwwjfwjrnduzh",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "TICKET-491 [Low]: Tooltip text truncated on hover."
+  },
+  {
+    "id": "xt5ah9qoyb8jjbqetmwhppxakr",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "Good morning team! Please prioritize TICKET-491 if you have time."
+  },
+  {
+    "id": "q3f8ke51d7ykmd9pnro6mnobbo",
+    "channel": "support-tickets",
+    "username": "sofia",
+    "message": "TICKET-492 [Medium]: Export CSV missing headers."
+  },
+  {
+    "id": "wjkesbbs63be3j34yzoqe8ujtr",
+    "channel": "support-tickets",
+    "username": "sofia",
+    "message": "TICKET-493 [High]: Password reset email delayed by 10+ minutes."
+  },
+  {
+    "id": "waft1ez3jjrr9qneqq71hwkpac",
+    "channel": "support-tickets",
+    "username": "sofia",
+    "message": "@alex Can you check TICKET-493? Users are complaining."
+  },
+  {
+    "id": "3bs5ksr1jtfnfgz6863i7y48ca",
+    "channel": "support-tickets",
+    "username": "sofia",
+    "message": "TICKET-494 [Low]: Favicon not showing on Firefox."
+  },
+  {
+    "id": "p58coa5h7tfdt8dubrunbyduhc",
+    "channel": "support-tickets",
+    "username": "mike",
+    "message": "TICKET-495 [Medium]: Search autocomplete not working."
+  },
+  {
+    "id": "akf7hz76m7f83j4bjjks9qkdhe",
+    "channel": "support-tickets",
+    "username": "mike",
+    "message": "I'll take TICKET-493, looks like an SMTP config issue."
+  },
+  {
+    "id": "smag5mbs4ff5fnaj4iccqaq5ah",
+    "channel": "support-tickets",
+    "username": "mike",
+    "message": "TICKET-496 [High]: User profile images not loading."
+  },
+  {
+    "id": "g3ceoq6fk78r3qud6fibpcfdbo",
+    "channel": "support-tickets",
+    "username": "mike",
+    "message": "TICKET-497 [Low]: Typo in Terms of Service page."
+  },
+  {
+    "id": "ikz9n1b9t7fsxdtqpo5r63ktjh",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "Thanks @mike! Let me know if you need help with TICKET-493."
+  },
+  {
+    "id": "dmpmnoji1pf3zctsp9pbekhpfr",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "TICKET-498 [Medium]: Dashboard charts not rendering on IE11."
+  },
+  {
+    "id": "1yuwse3r6irzicn485cond4pgc",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "Note: We're dropping IE11 support next quarter anyway."
+  },
+  {
+    "id": "9fshe4963fghidsncrh7wm5g4c",
+    "channel": "support-tickets",
+    "username": "sofia",
+    "message": "TICKET-499 [Low]: Mobile menu animation stutters."
+  },
+  {
+    "id": "u1majcumyj8nzq7ssia7y7ifeh",
+    "channel": "support-tickets",
+    "username": "sofia",
+    "message": "Reminder: Weekly support review meeting at 3pm today."
+  },
+  {
+    "id": "ro5fpz3wjpbq9r9b5y47wps8ca",
+    "channel": "support-tickets",
+    "username": "mike",
+    "message": "TICKET-500 [CRITICAL]: Database connection timeout. All systems down. Immediate attention required."
+  },
+  {
+    "id": "occ8yj1zttn19p7f6os6tgziho",
+    "channel": "support-tickets",
+    "username": "mike",
+    "message": "TICKET-501 [Low]: Newsletter signup confirmation unclear."
+  },
+  {
+    "id": "ok19zwg6jffu58d5tdxdb8go4a",
+    "channel": "support-tickets",
+    "username": "alex",
+    "message": "Just merged fix for TICKET-491, please verify."
+  },
+  {
+    "id": "o3ypw8w9mid35kk75o4y4qfp3e",
+    "channel": "backend-team",
+    "username": "sam",
+    "message": "sam joined the channel."
+  },
+  {
+    "id": "t6n43xigk7nybpxwcw3m1tc6ic",
+    "channel": "backend-team",
+    "username": "sam",
+    "message": "harry added to the channel by sam."
+  },
+  {
+    "id": "ihf6dg8b1tfgtjex4azqmpje7y",
+    "channel": "frontend-team",
+    "username": "sam",
+    "message": "sam joined the channel."
+  },
+  {
+    "id": "8r1oy55fx7yzmnwskxsw444fnh",
+    "channel": "random",
+    "username": "yuki",
+    "message": "Dataset drop: 2k labeled desktop sessions; anonymized PII and uploaded to S3."
+  },
+  {
+    "id": "a6zkdtccm7gdjczpjyjq53mcjr",
+    "channel": "product",
+    "username": "sam",
+    "message": "Drafting the product spec for the onboarding flow; need eyes from eng and UX. (batch 4)"
+  },
+  {
+    "id": "yyf1rkwfdtfab8zxe4kua3qbbe",
+    "channel": "random",
+    "username": "yuki",
+    "message": "#standup Quick update: trained the VLM on new GUI trajectories; +3% success on calendar booking. (batch 14)"
+  },
+  {
+    "id": "987ggw1fq3845deqip5oonh99r",
+    "channel": "ai-research",
+    "username": "nina",
+    "message": "Recruiting update: two offers out for Founding SWE/ML. Fingers crossed!"
+  },
+  {
+    "id": "mu9fb58n9p89fprxk4ctys3t1a",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "Implemented file watcher + incremental indexing. Latency down to ~200ms for single file changes."
+  },
+  {
+    "id": "rripwjpyi7gym8grumonnmeuha",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "Demo-ready prototype is live! Testing it on our own codebase - works surprisingly well."
+  },
+  {
+    "id": "6za13ze7it899c9rn3qt3zjjrh",
+    "channel": "frontend-team",
+    "username": "sam",
+    "message": "harry added to the channel by sam."
+  },
+  {
+    "id": "xm4r39qxytf67x4ddod3sfzjby",
+    "channel": "qa-team",
+    "username": "sam",
+    "message": "sam joined the channel."
+  },
+  {
+    "id": "fqwm5t41pjgrjcpjjebn75jjpy",
+    "channel": "qa-team",
+    "username": "sam",
+    "message": "harry added to the channel by sam."
+  },
+  {
+    "id": "u8u4xjcystfedfoow381a6nqio",
+    "channel": "project-sync",
+    "username": "sam",
+    "message": "sam joined the channel."
+  },
+  {
+    "id": "8przffk6gir7dqf9i7ocjahwuc",
+    "channel": "project-sync",
+    "username": "sam",
+    "message": "harry added to the channel by sam."
+  },
+  {
+    "id": "srayh6r36tfumnox9imex394zw",
+    "channel": "backend-team",
+    "username": "sam",
+    "message": "Status Update - Authentication Module: on-track\nExpected completion: 2025-10-24\nAll unit tests passing, ready for integration."
+  },
+  {
+    "id": "o45nqg896tdrfpesxchayb57be",
+    "channel": "tech-debt-review",
+    "username": "alex",
+    "message": "@mike Yes, let's discuss in the planning meeting."
+  },
+  {
+    "id": "5etxss3uzby7uk8iwxktay4pea",
+    "channel": "tech-debt-review",
+    "username": "sofia",
+    "message": "## NotificationEngine Module🚨\n\n**WARNING**: This module is extremely complex!\n\n| Metric | Value |\n|--------|-------|\n| Cyclomatic | 28 |\n| Cognitive | 25 |\n| LOC | 1200 |\n\nComplexity: $28 \\times 25 \\times \\frac{1200}{100} = 8400.0$\n\n**Status**: Medium priority."
+  },
+  {
+    "id": "jm99gf91ktn6jra4byow3wgkuw",
+    "channel": "tech-debt-review",
+    "username": "sam",
+    "message": "## ReportGenerator Module🚨\n\n**WARNING**: This module is extremely complex!\n\n| Metric | Value |\n|--------|-------|\n| Cyclomatic | 22 |\n| Cognitive | 20 |\n| LOC | 950 |\n\nComplexity: $22 \\times 20 \\times \\frac{950}{100} = 4180.0$\n\n**Status**: Medium-low priority."
+  },
+  {
+    "id": "6cjmmo4axjyk7j1w5bwtmiazte",
+    "channel": "tech-debt-review",
+    "username": "mike",
+    "message": "Good point @sam. For v2 we should add that."
+  },
+  {
+    "id": "sortax7iqbrbpmpurfombpdp5c",
+    "channel": "emergency-response",
+    "username": "alex",
+    "message": "alex joined the channel."
+  },
+  {
+    "id": "z3hx3yg8j3fuipzigm9xndu91y",
+    "channel": "emergency-response",
+    "username": "alex",
+    "message": "harry added to the channel by alex."
+  },
+  {
+    "id": "k3yzsq3yi3yu5xe8ox4oa534eo",
+    "channel": "emergency-response",
+    "username": "alex",
+    "message": "Yes, use that number for all critical incidents."
+  },
+  {
+    "id": "y6tbspoj7prrjqb8intask5zna",
+    "channel": "backend-team",
+    "username": "sam",
+    "message": "Status Update - Payment Integration: blocked\nWaiting on third-party API credentials from vendor.\nCannot proceed until this is resolved."
+  },
+  {
+    "id": "ipup3rs1cbbj5nn3skwr69u7co",
+    "channel": "frontend-team",
+    "username": "sam",
+    "message": "Status Update - Dashboard UI: at-risk\nOriginal target: 2025-10-27\nDesign changes requested, may need 2 extra days."
+  },
+  {
+    "id": "mfmu7cxdh7gaz8tsqqghhxq5yr",
+    "channel": "frontend-team",
+    "username": "sam",
+    "message": "Status Update - API Gateway Setup: on-track\nCompletion target: 2025-10-24\nRouting configured, testing in progress."
+  },
+  {
+    "id": "mzkpr9htpbb8fjzm81de4uh4rw",
+    "channel": "qa-team",
+    "username": "sam",
+    "message": "Status Update - Performance Testing: at-risk\nLoad testing environment not yet provisioned.\nNo calendar milestone assigned yet."
+  },
+  {
+    "id": "awtgu9ue4id63ge9u8uqiy5wuo",
+    "channel": "qa-team",
+    "username": "sam",
+    "message": "Status Update - Security Audit: blocked\nDependency on Payment Integration completion.\nCannot start until payment module is ready."
+  },
+  {
+    "id": "ohxbg3rjzjg8frnyunxo9u8jrw",
+    "channel": "reading",
+    "username": "sam",
+    "message": "sam joined the channel."
+  },
+  {
+    "id": "fw579ifxhifgmfqs1xg1citjqw",
+    "channel": "reading",
+    "username": "sam",
+    "message": "harry added to the channel by sam."
+  },
+  {
+    "id": "9ounbxn1f3nit8ba9ioeftpocc",
+    "channel": "random",
+    "username": "sofia",
+    "message": "Bug: agent forgets last window after OS notification; suspect focus event handling."
+  },
+  {
+    "id": "675b99tny3rrmrbq81h7hrabjy",
+    "channel": "devops",
+    "username": "lina",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "zcpbz1ydgfrz3g36kxuzw4p6gw",
+    "channel": "engineering",
+    "username": "arjun",
+    "message": "Security: rotated API keys; check 1Password vault for updated entries."
+  },
+  {
+    "id": "gkfot63icbfg7y4cow9gspkzhr",
+    "channel": "engineering",
+    "username": "sam",
+    "message": "Dataset drop: 2k labeled desktop sessions; anonymized PII and uploaded to S3."
+  },
+  {
+    "id": "cd1oz7pp37rt9etzm4qoodxa9c",
+    "channel": "announcements",
+    "username": "arjun",
+    "message": "Added retry policy to the web driver. Flaky tests look much better on CI."
+  },
+  {
+    "id": "yowea17pdtgc9kn57kqrn7caua",
+    "channel": "ai-research",
+    "username": "lina",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "5a8jeaqa43r3d84uwmdpb3wswh",
+    "channel": "devops",
+    "username": "chen",
+    "message": "Benchmark: Qwen-32B-instruct baseline vs our fine-tune; logging results in Weights & Biases."
+  },
+  {
+    "id": "q7w5hn5feiy43qbpqc3bo89wwa",
+    "channel": "ai-research",
+    "username": "lina",
+    "message": "CI green on main. I'll cut a nightly build for dogfooding."
+  },
+  {
+    "id": "get51mgipbnn5krzttfwsqhawo",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Definitely. Let's use incremental updates - only re-index changed files and their dependents."
+  },
+  {
+    "id": "brzz9gc4z383mkqpsx5m5pub4r",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "I'm thinking 2-3 more weeks of internal dogfooding, then invite-only beta?"
+  },
+  {
+    "id": "q1sgig9y338zinydphpdenbmxa",
+    "channel": "reading",
+    "username": "sam",
+    "message": "Welcome to the reading group! For today's reading, please read the Qwen3-vl paper and share your thoughts @harry. Post here the arxiv link of the paper. Btw, what's their MMMU_Pro score for their best model?"
+  },
+  {
+    "id": "twrbzhnjujrxidms95jcqssaxh",
+    "channel": "resource-booking",
+    "username": "sam",
+    "message": "sam joined the channel."
+  },
+  {
+    "id": "xu11q1y57bbnuxankxbta5x9yr",
+    "channel": "resource-booking",
+    "username": "sam",
+    "message": "alex added to the channel by sam."
+  },
+  {
+    "id": "tutq159rf3rei8gwcah6xe1dky",
+    "channel": "resource-booking",
+    "username": "sam",
+    "message": "mike added to the channel by sam."
+  },
+  {
+    "id": "g7o933e1rj8xx8wasg68qc4ugh",
+    "channel": "resource-booking",
+    "username": "sam",
+    "message": "sofia added to the channel by sam."
+  },
+  {
+    "id": "wc814iunbirtb84jyuyxfi569w",
+    "channel": "resource-booking",
+    "username": "sam",
+    "message": "harry added to the channel by sam."
+  },
+  {
+    "id": "q81tinzbjbbhdmsi5sps9jj7tc",
+    "channel": "resource-booking",
+    "username": "sam",
+    "message": "Resource Request:\n- Resource: Conf Room B\n- Date: 2025-10-22\n- Time: 14:00-15:00\n- Purpose: Client Demo\n- Requester: Sam"
+  },
+  {
+    "id": "qd4rwip6ptrsimfkzq6ux4s96o",
+    "channel": "shift-requests",
+    "username": "alex",
+    "message": "sofia added to the channel by alex."
+  },
+  {
+    "id": "anxa176s5fdtbgizhj5z48i67o",
+    "channel": "shift-requests",
+    "username": "alex",
+    "message": "Requesting shift swap for 2025-10-20. Family emergency."
+  },
+  {
+    "id": "5i9stn9dftg6jm5ds5equuw9de",
+    "channel": "tech-debt-review",
+    "username": "alex",
+    "message": "alex joined the channel."
+  },
+  {
+    "id": "f4hmoaq4rjdqmcwgaj11youi4a",
+    "channel": "resource-booking",
+    "username": "alex",
+    "message": "Resource Request:\n- Resource: Conf Room A\n- Date: 2025-10-22\n- Time: 10:00-12:00\n- Purpose: Sprint Planning\n- Requester: Alex"
+  },
+  {
+    "id": "5nk3rh91ebgczqagqpucoodzdy",
+    "channel": "resource-booking",
+    "username": "sofia",
+    "message": "Resource Request:\n- Resource: Conf Room C\n- Date: 2025-10-21\n- Time: 11:00-12:00\n- Purpose: Design Review\n- Requester: Sofia"
+  },
+  {
+    "id": "hprs6murwbf7pyyahn6en3hbjo",
+    "channel": "devops",
+    "username": "yuki",
+    "message": "Shipping a minor fix for the action planner; reduces hallucinated clicks by ~12%."
+  },
+  {
+    "id": "ptwmhrjd4fbgjj5p4t59hfg6pr",
+    "channel": "product",
+    "username": "arjun",
+    "message": "Latency target for MVP is < 1.5s perceived; perf budget doc updated."
+  },
+  {
+    "id": "9fwxbyo7qtnr7mp86341i9i15h",
+    "channel": "announcements",
+    "username": "chen",
+    "message": "We hit memory spikes on A100s with batch=8; lowering to 6 stabilizes runs."
+  },
+  {
+    "id": "h6ijiodsgtdaip8n46buq56ino",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "Quick question: how are we handling API keys? Users bring their own or we proxy?"
+  },
+  {
+    "id": "mugc4dk3gbby9ppapc5oh3fije",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "Should we add a caching layer? Re-indexing on every file change seems wasteful."
+  },
+  {
+    "id": "abny6krh63ggdk9cs6554ui7fe",
+    "channel": "resource-booking",
+    "username": "mike",
+    "message": "Resource Request:\n- Resource: Video Camera\n- Date: 2025-10-24\n- Time: 13:00-15:00\n- Purpose: Product Recording\n- Requester: Mike"
+  },
+  {
+    "id": "84n9eufqf3gciczssfz9e36xdc",
+    "channel": "resource-booking",
+    "username": "sam",
+    "message": "Resource Request:\n- Resource: Projector\n- Date: 2025-10-23\n- Time: 09:00-10:00\n- Purpose: Training Session\n- Requester: Sam"
+  },
+  {
+    "id": "eajm4dmdojnmmkiam8kupjg11w",
+    "channel": "shift-requests",
+    "username": "alex",
+    "message": "alex joined the channel."
+  },
+  {
+    "id": "4rbyuicbwinp5dj9pk6axot3re",
+    "channel": "shift-requests",
+    "username": "alex",
+    "message": "harry added to the channel by alex."
+  },
+  {
+    "id": "5bk1ym58offyjnorbj1ke3dyxe",
+    "channel": "shift-requests",
+    "username": "sofia",
+    "message": "Can I swap my shift on 2025-10-22? Doctor appointment."
+  },
+  {
+    "id": "rz96ka8wrjbafmn6p7kjumhbwh",
+    "channel": "tech-debt-review",
+    "username": "alex",
+    "message": "mike added to the channel by alex."
+  },
+  {
+    "id": "6teej7zchtyspgxb3xiaqr5j5c",
+    "channel": "tech-debt-review",
+    "username": "alex",
+    "message": "sam added to the channel by alex."
+  },
+  {
+    "id": "of4zxpi1x7gb5nekx66ehrhd6a",
+    "channel": "tech-debt-review",
+    "username": "alex",
+    "message": "# Technical Debt Complexity Analysis\n\nTeam, I've completed the complexity analysis for our core modules. The complexity score formula is:\n\n$\\text{Score} = C_{cyclomatic} \\times C_{cognitive} \\times \\frac{LOC}{100}$\n\nWhere:\n- $C_{cyclomatic}$ = McCabe's cyclomatic complexity\n- $C_{cognitive}$ = Cognitive complexity (SonarQube metric)\n- LOC = Lines of code\n\nHigher scores indicate higher refactoring priority."
+  },
+  {
+    "id": "aqyx4bcmrpr8jeu54emzkqs3br",
+    "channel": "tech-debt-review",
+    "username": "sofia",
+    "message": "## DataExporter Module🚨\n\n**WARNING**: This module is extremely complex!\n\n| Metric | Value |\n|--------|-------|\n| Cyclomatic | 18 |\n| Cognitive | 15 |\n| LOC | 800 |\n\nComplexity: $18 \\times 15 \\times \\frac{800}{100} = 2160.0$\n\n**Status**: Low priority, maintainable code."
+  },
+  {
+    "id": "y7jwnr7b4iguup7by7te3ytesw",
+    "channel": "tech-debt-review",
+    "username": "mike",
+    "message": "## PaymentProcessor Module🚨\n\n**WARNING**: This module is extremely complex!\n\n| Metric | Value |\n|--------|-------|\n| Cyclomatic | 45 |\n| Cognitive | 38 |\n| LOC | 2800 |\n\nComplexity: $45 \\times 38 \\times \\frac{2800}{100} = 47880.0$\n\n**Status**: CRITICAL - Immediate refactoring needed!"
+  },
+  {
+    "id": "c8kbr7ggft865cdyq93prxtpja",
+    "channel": "tech-debt-review",
+    "username": "mike",
+    "message": "@alex Should we schedule a dedicated sprint for PaymentProcessor?"
+  },
+  {
+    "id": "rx3yto6phb8czpx6om7ozemrpe",
+    "channel": "tech-debt-review",
+    "username": "alex",
+    "message": "## AuthenticationService Module🚨\n\n**WARNING**: This module is extremely complex!\n\n| Metric | Value |\n|--------|-------|\n| Cyclomatic | 32 |\n| Cognitive | 28 |\n| LOC | 1500 |\n\nComplexity: $32 \\times 28 \\times \\frac{1500}{100} = 13440.0$\n\n**Status**: High priority, needs decomposition."
+  },
+  {
+    "id": "yqigrtkjaty33d6r3gqarwqg1y",
+    "channel": "tech-debt-review",
+    "username": "sam",
+    "message": "Quick note: the formula can also include test coverage as a factor."
+  },
+  {
+    "id": "q5pcfwxpyffjbc6h9grjq5cfdw",
+    "channel": "emergency-response",
+    "username": "alex",
+    "message": "sofia added to the channel by alex."
+  },
+  {
+    "id": "93aoegzsqpbqpr8npxiwheuw3o",
+    "channel": "emergency-response",
+    "username": "alex",
+    "message": "**URGENT UPDATE**\n\nThe central server is down, so I'm posting the manual override details here. Please update your local devices immediately."
+  },
+  {
+    "id": "t6j7fpft43bzbphexc91u4r5qh",
+    "channel": "emergency-response",
+    "username": "alex",
+    "message": "Here is the updated contact list for the response team:\n\n![Emergency Contacts](http://10.0.2.2:6800/task-asset/work/assets/visual_instruction/emergency_contacts.png)"
+  },
+  {
+    "id": "t4nb7au3qiyzbqpcrq51k486ro",
+    "channel": "emergency-response",
+    "username": "alex",
+    "message": "And here are the mandatory check-in times for the manual shifts:\n\n![Shift Schedule](http://10.0.2.2:6800/task-asset/work/assets/visual_instruction/shift_schedule.png)"
+  },
+  {
+    "id": "qkdn6tdgzbgj7ecacphx6rwygc",
+    "channel": "tech-debt-review",
+    "username": "alex",
+    "message": "harry added to the channel by alex."
+  },
+  {
+    "id": "hubq1toco7r7td8ef4t4c8wfue",
+    "channel": "tech-debt-review",
+    "username": "alex",
+    "message": "sofia added to the channel by alex."
+  },
+  {
+    "id": "cqixujqn4t8tbnfowhw1sozmna",
+    "channel": "devops",
+    "username": "nina",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success."
+  },
+  {
+    "id": "nw8gxqste7f1pqk5wubby7136e",
+    "channel": "ai-research",
+    "username": "chen",
+    "message": "Can someone review the Helm chart change? introduces HPA based on queue depth."
+  },
+  {
+    "id": "ke7dzed8gfnu8x83y6ocmr1k7o",
+    "channel": "engineering",
+    "username": "sofia",
+    "message": "#standup Quick update: trained the VLM on new GUI trajectories; +3% success on calendar booking."
+  },
+  {
+    "id": "jkbcttx6kjykpctpyzh4rq4hfw",
+    "channel": "ai-research",
+    "username": "sofia",
+    "message": "Drafting the product spec for the onboarding flow; need eyes from eng and UX. (batch 5)"
+  },
+  {
+    "id": "35yuan4rd3fd8f5mtd7itzr7gy",
+    "channel": "engineering",
+    "username": "nina",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success."
+  },
+  {
+    "id": "3kjufn5ch7yz7munrnwam1u43a",
+    "channel": "product",
+    "username": "sam",
+    "message": "Latency target for MVP is < 1.5s perceived; perf budget doc updated."
+  },
+  {
+    "id": "cfyhjmnukbn93k3p15w4eg8guo",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Let's do BYOK for now. Easier for enterprise customers and we avoid rate limit issues."
+  },
+  {
+    "id": "4p6w7tw4tfbx3d4guixtkm9kea",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "Agreed. I'll package it as a VS Code extension this week. Need to polish the UX a bit."
+  },
+  {
+    "id": "46ww56h6x3nbi8699yrftr7tkr",
+    "channel": "emergency-response",
+    "username": "sofia",
+    "message": "Got it. Is the Safety Officer number reachable 24/7?"
+  },
+  {
+    "id": "bxj7nhotn3r6deks5p7wtsrc8h",
+    "channel": "ai-research",
+    "username": "chen",
+    "message": "We should add a small knowledge base for app-specific hints (e.g., Gmail shortcuts)."
+  },
+  {
+    "id": "ax4zocuugibuxk1c73m8fexyoy",
+    "channel": "engineering",
+    "username": "yuki",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success."
+  },
+  {
+    "id": "duemwckq4t8jmrikyxi8idnc6h",
+    "channel": "devops",
+    "username": "yuki",
+    "message": "Exploring GRPO rewards for tool-use correctness. Early signs are promising."
+  },
+  {
+    "id": "zy3uzrwt8i8jxcejdopwytqkyr",
+    "channel": "devops",
+    "username": "mike",
+    "message": "Can someone review the Helm chart change? introduces HPA based on queue depth."
+  },
+  {
+    "id": "kea9t9988fd98c3g4au3qsbk5h",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "I'm working on the diff review feature - AI can now suggest improvements on PRs."
+  },
+  {
+    "id": "huyyrtf4wfrd7bumuatgd89trr",
+    "channel": "announcements",
+    "username": "mike",
+    "message": "Security: rotated API keys; check 1Password vault for updated entries."
+  },
+  {
+    "id": "ukm7eyxn57ds8phfbxx7ztj67r",
+    "channel": "product",
+    "username": "yuki",
+    "message": "Drafting the product spec for the onboarding flow; need eyes from eng and UX. (batch 10)"
+  },
+  {
+    "id": "b8fxsr5t4jfj7n5njwsk8w9tqo",
+    "channel": "announcements",
+    "username": "sam",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success."
+  },
+  {
+    "id": "6qo3wwsrffrpifr6k8xsqhneew",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Agreed. Let's use tree-sitter for multi-language support. Also need to handle cross-file dependencies."
+  },
+  {
+    "id": "1ifo1z5ogpy8bq6z8dgza16iue",
+    "channel": "product",
+    "username": "oliver",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "8shadhekwpbn7gtb5jpe483t3y",
+    "channel": "product",
+    "username": "mike",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "8akbaaywm7y1ffaafkpr93k6mo",
+    "channel": "random",
+    "username": "nina",
+    "message": "Dataset drop: 2k labeled desktop sessions; anonymized PII and uploaded to S3."
+  },
+  {
+    "id": "ggy68qbeub8ixfne3xtmx8yzwo",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Sounds reasonable. Let's aim for 50 beta users initially. I'll draft the onboarding flow."
+  },
+  {
+    "id": "1kufs39xajfupeo5hkobjj5iro",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "I'll prototype the indexing pipeline this week. Planning to chunk by function/class boundaries."
+  },
+  {
+    "id": "3w96eswpaifqm8id5j1x6y9ndc",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "This is getting really polished. We should think about beta launch timeline."
+  },
+  {
+    "id": "pcjs8spq6tnpmcjcyrhtes8e7y",
+    "channel": "ai-research",
+    "username": "chen",
+    "message": "Dataset drop: 2k labeled desktop sessions; anonymized PII and uploaded to S3."
+  },
+  {
+    "id": "9db1dtktc3ra5ffhhzxij1u9bc",
+    "channel": "announcements",
+    "username": "harry",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "e9mszbfdi3gwzyh7d4u4okxasr",
+    "channel": "ai-research",
+    "username": "sam",
+    "message": "Latency target for MVP is < 1.5s perceived; perf budget doc updated. (batch 17)"
+  },
+  {
+    "id": "ng3rpde8j3na5cq7pqzdo5p5ua",
+    "channel": "product",
+    "username": "sofia",
+    "message": "Recruiting update: two offers out for Founding SWE/ML. Fingers crossed!"
+  },
+  {
+    "id": "pinusrge3f8q5m5inhbaskdcgh",
+    "channel": "product",
+    "username": "oliver",
+    "message": "Benchmark: Qwen-32B-instruct baseline vs our fine-tune; logging results in Weights & Biases."
+  },
+  {
+    "id": "j4jiroyj1bypfkxny3ougcfnsc",
+    "channel": "devops",
+    "username": "mike",
+    "message": "Benchmark: Qwen-32B-instruct baseline vs our fine-tune; logging results in Weights & Biases. (batch 9)"
+  },
+  {
+    "id": "7mjy189qriystfpitt16q18m9r",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Nice! I got the context window optimization working - we can fit ~50 relevant code snippets now."
+  },
+  {
+    "id": "me5da8tnm3nhic9mog8858df9c",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Just tried it - the code suggestions are really good. We should dogfood this internally ASAP."
+  },
+  {
+    "id": "ad9yzqbmxjbn7ccq5m3qx5nayo",
+    "channel": "devops",
+    "username": "harry",
+    "message": "Added retry policy to the web driver. Flaky tests look much better on CI."
+  },
+  {
+    "id": "fnc173gujtg9mp9575mewgmnfe",
+    "channel": "devops",
+    "username": "mike",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success."
+  },
+  {
+    "id": "odmbzkcphfdwpqe3tuw7r4jr3h",
+    "channel": "engineering",
+    "username": "sofia",
+    "message": "Dataset drop: 2k labeled desktop sessions; anonymized PII and uploaded to S3."
+  },
+  {
+    "id": "refmmwyaijfa3qgpwitisssn5c",
+    "channel": "random",
+    "username": "mike",
+    "message": "Design review at 3pm: new sidebar for run history & traces."
+  },
+  {
+    "id": "q63bw68pypbejreon5i1ug5w7h",
+    "channel": "random",
+    "username": "nina",
+    "message": "#standup Quick update: trained the VLM on new GUI trajectories; +3% success on calendar booking."
+  },
+  {
+    "id": "77wwndj5wiybxd93bq335z8swa",
+    "channel": "announcements",
+    "username": "arjun",
+    "message": "Benchmark: Qwen-32B-instruct baseline vs our fine-tune; logging results in Weights & Biases. (batch 19)"
+  },
+  {
+    "id": "gxhstkq7nfbniditwp11tibakc",
+    "channel": "phoenix",
+    "username": "harry",
+    "message": "VS Code extension v0.1 is ready! Installing it now for internal testing."
+  },
+  {
+    "id": "s9pcfu5p7irbxmyfw3oyyekdhh",
+    "channel": "engineering",
+    "username": "lina",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success. (batch 18)"
+  },
+  {
+    "id": "6a68ph5dejf68m7hpsr3ms3xwe",
+    "channel": "announcements",
+    "username": "lina",
+    "message": "Recruiting update: two offers out for Founding SWE/ML. Fingers crossed!"
+  },
+  {
+    "id": "58gmjc1mkjfht8q3ts58itgfaa",
+    "channel": "announcements",
+    "username": "oliver",
+    "message": "Latency target for MVP is < 1.5s perceived; perf budget doc updated."
+  },
+  {
+    "id": "mstiapspy7ffzrxjyfx383393r",
+    "channel": "random",
+    "username": "sam",
+    "message": "Design review at 3pm: new sidebar for run history & traces. (batch 8)"
+  },
+  {
+    "id": "q3z5xz7pjfnzuc5zi19twnbbyh",
+    "channel": "engineering",
+    "username": "sofia",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success."
+  },
+  {
+    "id": "31am6p1x9fdoid6dptpwiyfh6e",
+    "channel": "announcements",
+    "username": "sam",
+    "message": "Exploring GRPO rewards for tool-use correctness. Early signs are promising."
+  },
+  {
+    "id": "771sxozeoire7ptbhs6kk5trfe",
+    "channel": "product",
+    "username": "harry",
+    "message": "Exploring GRPO rewards for tool-use correctness. Early signs are promising."
+  },
+  {
+    "id": "xeph8usjdfgapyt9g7ub95sc5h",
+    "channel": "random",
+    "username": "nina",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "rq6131noy7nymcqdwjnzwr7o5r",
+    "channel": "announcements",
+    "username": "mike",
+    "message": "We hit memory spikes on A100s with batch=8; lowering to 6 stabilizes runs."
+  },
+  {
+    "id": "dwxyqk84ni899qd5knkusxws3e",
+    "channel": "random",
+    "username": "lina",
+    "message": "Recruiting update: two offers out for Founding SWE/ML. Fingers crossed!"
+  },
+  {
+    "id": "i1j8tb6sspbnmm99zz9xp147ko",
+    "channel": "phoenix",
+    "username": "sam",
+    "message": "Sounds good. I'm working on the LLM integration layer - thinking Claude or GPT-4 for now."
+  },
+  {
+    "id": "5qs8repnxjg6pg8p8h4gchhtny",
+    "channel": "announcements",
+    "username": "arjun",
+    "message": "Added retry policy to the web driver. Flaky tests look much better on CI. (batch 7)"
+  },
+  {
+    "id": "71smjxewg3n438k7meci9do69c",
+    "channel": "engineering",
+    "username": "sam",
+    "message": "Added retry policy to the web driver. Flaky tests look much better on CI."
+  },
+  {
+    "id": "i3eyxtme6tri78ty4now6qye5w",
+    "channel": "devops",
+    "username": "yuki",
+    "message": "Design review at 3pm: new sidebar for run history & traces. (batch 3)"
+  },
+  {
+    "id": "163cdaof6fnrpb6qg9nmrrd3yy",
+    "channel": "ai-research",
+    "username": "sofia",
+    "message": "Infra note: bumped Postgres + tuned autovacuum; write lag down from 120ms to 35ms. (batch 11)"
+  },
+  {
+    "id": "nuw8ofnpytfo3yzjj7zkzionkc",
+    "channel": "devops",
+    "username": "mike",
+    "message": "Recruiting update: two offers out for Founding SWE/ML. Fingers crossed!"
+  },
+  {
+    "id": "p8amkjnanjfd9fzay471tfoqua",
+    "channel": "devops",
+    "username": "harry",
+    "message": "CI green on main. I'll cut a nightly build for dogfooding."
+  },
+  {
+    "id": "xnymnhihe38w5m1rukzufytr9r",
+    "channel": "product",
+    "username": "lina",
+    "message": "Benchmark: Qwen-32B-instruct baseline vs our fine-tune; logging results in Weights & Biases. (batch 16)"
+  },
+  {
+    "id": "euucxhikt3gft8utndfocc4keo",
+    "channel": "product",
+    "username": "harry",
+    "message": "Drafting the product spec for the onboarding flow; need eyes from eng and UX."
+  },
+  {
+    "id": "eeki9fzkz7futjyjwjd5egzezy",
+    "channel": "announcements",
+    "username": "yuki",
+    "message": "Reminder: oncall schedule rotates this Friday; please check PagerDuty."
+  },
+  {
+    "id": "cpuhka81ppfhpfcb4pq8ru5pfo",
+    "channel": "devops",
+    "username": "sofia",
+    "message": "Can we align on eval suite? Proposing OSWorld + internal tasks with pass@1 & time-to-success."
+  },
+  {
+    "id": "ehpdp7fncpr88cgqz3b8hd9xeo",
+    "channel": "engineering",
+    "username": "yuki",
+    "message": "We should add a small knowledge base for app-specific hints (e.g., Gmail shortcuts)."
+  },
+  {
+    "id": "6fqafh1titb4dx6acisb74a6oo",
+    "channel": "announcements",
+    "username": "chen",
+    "message": "Bug: agent forgets last window after OS notification; suspect focus event handling."
+  },
+  {
+    "id": "9bnfcjwrk3b1bysz9zg359h5hw",
+    "channel": "announcements",
+    "username": "sofia",
+    "message": "Added retry policy to the web driver. Flaky tests look much better on CI."
+  },
+  {
+    "id": "3rqxona5zirtmfwmfit1h67hiw",
+    "channel": "random",
+    "username": "chen",
+    "message": "Design review at 3pm: new sidebar for run history & traces."
+  },
+  {
+    "id": "abirt314k3gnxro7qbkbsdb9hy",
+    "channel": "engineering",
+    "username": "sam",
+    "message": "Benchmark: Qwen-32B-instruct baseline vs our fine-tune; logging results in Weights & Biases."
+  },
+  {
+    "id": "poe95nqe4bf6in37k7wfwsbi1o",
+    "channel": "announcements",
+    "username": "harry",
+    "message": "UX testing notes: users love the auto-tooltip but want clearer error states."
+  },
+  {
+    "id": "pm4yrgy9f38iijymr6g6rwct7r",
+    "channel": "product",
+    "username": "sofia",
+    "message": "Recruiting update: two offers out for Founding SWE/ML. Fingers crossed!"
+  },
+  {
+    "id": "wgosuscje7d67exc8ax1omtuwr",
+    "channel": "ai-research",
+    "username": "arjun",
+    "message": "Dataset drop: 2k labeled desktop sessions; anonymized PII and uploaded to S3."
+  }
+]

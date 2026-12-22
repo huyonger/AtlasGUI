@@ -1,0 +1,222 @@
+{
+ "22001": {
+  "basketId": 1760616106968.3442,
+  "prodId": "22",
+  "prodName": "男式纯棉短袖睡衣套装",
+  "skuId": "22001",
+  "skuName": "标准款",
+  "price": 24.93,
+  "pic": "/static/images/items/images/B09PB61V78.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "21001": {
+  "basketId": 1760616106936.7122,
+  "prodId": "21",
+  "prodName": "女式复古做旧牛仔连体短裤",
+  "skuId": "21001",
+  "skuName": "标准款",
+  "price": 42.99,
+  "pic": "/static/images/items/images/B0BYD6B3TL.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "19001": {
+  "basketId": 1760616106906.763,
+  "prodId": "19",
+  "prodName": "瑜伽垫",
+  "skuId": "19001",
+  "skuName": "紫色 10mm",
+  "price": 89,
+  "pic": "/static/images/items2/unsplash-1544367567-0f2fcb009e0b.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "18001": {
+  "basketId": 1760616106879.374,
+  "prodId": "18",
+  "prodName": "咖啡机",
+  "skuId": "18001",
+  "skuName": "标准版",
+  "price": 899,
+  "pic": "/static/images/items2/unsplash-1495474472287-4d71bcdd2085.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "17001": {
+  "basketId": 1760616106855.1958,
+  "prodId": "17",
+  "prodName": "智能手表",
+  "skuId": "17001",
+  "skuName": "42mm 黑色",
+  "price": 1299,
+  "pic": "/static/images/items2/unsplash-1523275335684-37898b6baf30.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "16001": {
+  "basketId": 1760616106843.654,
+  "prodId": "16",
+  "prodName": "真皮钱包",
+  "skuId": "16001",
+  "skuName": "经典黑",
+  "price": 168,
+  "pic": "/static/images/items2/unsplash-1553062407-98eeb64c6a62.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "15001": {
+  "basketId": 1760616106835.6726,
+  "prodId": "15",
+  "prodName": "蓝牙无线耳机",
+  "skuId": "15001",
+  "skuName": "标准版",
+  "price": 199,
+  "pic": "/static/images/items2/unsplash-1505740420928-5e560c06d30e.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "10001": {
+  "basketId": 1760616106803.1772,
+  "prodId": "10",
+  "prodName": "白色高帮运动鞋",
+  "skuId": "10001",
+  "skuName": "35码 白色",
+  "price": 459,
+  "pic": "/static/images/items2/white_high.jpeg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "6001": {
+  "basketId": 1760616106772.9417,
+  "prodId": "6",
+  "prodName": "白色休闲板鞋",
+  "skuId": "6001",
+  "skuName": "35码 白色",
+  "price": 259,
+  "pic": "/static/images/items2/white_casual.jpeg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "4001": {
+  "basketId": 1760616106755.1982,
+  "prodId": "4",
+  "prodName": "经典白色运动鞋",
+  "skuId": "4001",
+  "skuName": "35码 白色",
+  "price": 399,
+  "pic": "/static/images/items2/photo-1460353581641-37baddab0fa2.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "14001": {
+  "basketId": 1760616106732.2715,
+  "prodId": "14",
+  "prodName": "运动休闲鞋",
+  "skuId": "14001",
+  "skuName": "40码 黑色",
+  "price": 299,
+  "pic": "/static/images/items2/unsplash-1549298916-b41d501d3772.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "9001": {
+  "basketId": 1760616106720.2585,
+  "prodId": "9",
+  "prodName": "反光条运动T恤",
+  "skuId": "9001",
+  "skuName": "S码",
+  "price": 149,
+  "pic": "/static/images/items2/unsplash-1571945153237-4929e783af4a.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "7001": {
+  "basketId": 1760616106710.0225,
+  "prodId": "7",
+  "prodName": "V领修身T恤",
+  "skuId": "7001",
+  "skuName": "S码",
+  "price": 109,
+  "pic": "/static/images/items2/unsplash-1562157873-818bc0726f68.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "5001": {
+  "basketId": 1760616106700.5117,
+  "prodId": "5",
+  "prodName": "POLO领T恤",
+  "skuId": "5001",
+  "skuName": "S码",
+  "price": 199,
+  "pic": "/static/images/items2/unsplash-1489987707025-afc232f7ea0f.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "13001": {
+  "basketId": 1760616106687.0635,
+  "prodId": "13",
+  "prodName": "保湿面霜套装",
+  "skuId": "13001",
+  "skuName": "保湿套装",
+  "price": 258,
+  "pic": "/static/images/items2/unsplash-1596462502278-27bfdc403348.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "12001": {
+  "basketId": 1760616106678.1333,
+  "prodId": "12",
+  "prodName": "现代简约沙发",
+  "skuId": "12001",
+  "skuName": "三人位 灰色",
+  "price": 2888,
+  "pic": "/static/images/items2/unsplash-1586023492125-27b2c045efd7.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "11001": {
+  "basketId": 1760616106670.0547,
+  "prodId": "11",
+  "prodName": "iPhone 15 Pro",
+  "skuId": "11001",
+  "skuName": "128GB 原色钛金属",
+  "price": 8999,
+  "pic": "/static/images/items2/unsplash-1695048133142-1a20484d2569.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "3001": {
+  "basketId": 1760616106663.7761,
+  "prodId": "3",
+  "prodName": "黑色基础T恤",
+  "skuId": "3001",
+  "skuName": "S码",
+  "price": 79,
+  "pic": "/static/images/items2/unsplash-1554568218-0f1715e72254.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "2001": {
+  "basketId": 1760616106653.118,
+  "prodId": "2",
+  "prodName": "运动型透气T恤",
+  "skuId": "2001",
+  "skuName": "S码",
+  "price": 129,
+  "pic": "/static/images/items2/unsplash-1503341504253-dff4815485f1.jpg",
+  "prodCount": 1,
+  "checked": false
+ },
+ "1001": {
+  "basketId": 1760616106640.694,
+  "prodId": "1",
+  "prodName": "经典白色T恤",
+  "skuId": "1001",
+  "skuName": "S码",
+  "price": 89,
+  "pic": "/static/images/items2/unsplash-1521572163474-6864f9cf17ab.jpg",
+  "prodCount": 1,
+  "checked": false
+ }
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlasgui"
+version = "0.1.0"
+description = "Verifiable long-horizon Android GUI environment, 6,157 declarative tasks, and deterministic state-diff verifier."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+atlasgui-verify = "atlasgui.verify.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["atlasgui*"]
+
+[tool.setuptools.package-data]
+"atlasgui.verify" = ["catalog.json", "facts/*.json", "facts/*.png"]

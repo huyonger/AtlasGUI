@@ -1,0 +1,117 @@
+# AtlasGUI
+
+**AtlasGUI** is an open-source, verifiable Android GUI environment, task suite, and deterministic state-diff verifier built on [MobileWorld](https://github.com/Tongyi-MAI/MobileWorld) and the [MAI-Gym](https://github.com/Tongyi-MAI/MAI-Gym) `mai-gym-mobile-use` harness.
+
+- **GitHub (Environment + Verifier + Tasks + Harness)**: [`huyonger/AtlasGUI`](https://github.com/huyonger/AtlasGUI)
+- **Hugging Face Dataset (Tasks + Multi-Model Trajectories + UI Knowledge)**: [`huyonger/AtlasGUI-Data`](https://huggingface.co/datasets/huyonger/AtlasGUI-Data)
+
+---
+
+## Repository Structure
+
+```text
+AtlasGUI/
+├── atlasgui/
+│   ├── env/
+│   │   └── build_baseline.py      # Builds unified `atlas_base` snapshot in a MobileWorld container
+│   ├── verify/
+│   │   ├── state.py               # Reads 55 structured device & backend state sources
+│   │   ├── catalog.json           # State source catalog across 15 Android apps
+│   │   ├── checker.py             # Deterministic code verifier (`state` & `answer` rules, zero LLM judge)
+│   │   ├── cli.py                 # CLI: `python -m atlasgui.verify.cli` / `atlasgui-verify`
+│   │   └── facts/                 # Bundled baseline reference assets (Mail compose ref, default cart, MM posts)
+│   └── harness/
+│       └── mai_gym_agent.py       # MAI-Gym `mai-gym-mobile-use` adapter for MobileWorld
+├── tasks/
+│   └── tasks.jsonl.gz             # 6,157 verified tasks (42,051 declarative rules)
+└── tests/
+    └── test_verifier.py           # Standalone schema & verifier tests
+```
+
+---
+
+## Released Artifacts
+
+| Artifact | Location | Scale & Verification |
+|---|---|---|
+| **Environment Builder** | `atlasgui/env/build_baseline.py` | Builds one deterministic `atlas_base` snapshot inside a standard MobileWorld Docker container (15 Android apps, fixed clock `2025-10-16 12:00 UTC`). Official `init_state` is left untouched. |
+| **Deterministic Code Verifier** | `atlasgui/verify/` | Snapshots 55 device/backend state sources (SQLite, ContentProvider, Settings, Files, SharedPrefs, PostgreSQL) in one round trip and evaluates `state` and `answer` rules with pure code (**no LLM judge**). |
+| **6,157 Verified Tasks** | `tasks/tasks.jsonl.gz` & HF `tasks` | 6,157 tasks (5,600 train / 557 val; 5,922 offline / 235 online Chrome & Maps) with **42,051 declarative rules**. Verified offline via `atlasgui.verify`: **6,157 / 6,157 positive pass** and **6,157 / 6,157 null/empty fail**. **Zero overlap** with MobileWorld-117 tasks or benchmark-injected files/channels. |
+| **MAI-Gym Harness Adapter** | `atlasgui/harness/mai_gym_agent.py` | Plugs MAI-Gym's `MAIGymMobileUsePolicy` (`<think>...</think>` + `<tool_call>{"name": "mobile_use", ...}</tool_call>`, `0–999` grid, `MAI_GYM_SPLIT_THINK=1`) into MobileWorld. |
+| **Trajectories & UI Knowledge** | HF [`huyonger/AtlasGUI-Data`](https://huggingface.co/datasets/huyonger/AtlasGUI-Data) | • **`trajectories_qwen`**: 4,836 `Qwen3.8-27B` trajectories (98,966 steps with `<think>` CoT + screenshots)<br>• **`trajectories_teacher`**: 6,157 teacher trajectories (123,592 steps + screenshots), explicitly labeled with `source_family` / `source_model` (`GPT` / `gpt-6.2-astra`: 5,736 tasks; `Opus` / `claude-opus-5-5`: 421 tasks)<br>• **`knowledge`**: 8,085 image-grounded UI Knowledge Q&A pairs across all 15 apps |
+
+---
+
+## Benchmark Decontamination & Verification
+
+Every task in `tasks/tasks.jsonl.gz` passed a strict multi-stage audit against all 201 MobileWorld tasks (and specifically the 117 GUI-Only evaluation suite):
+
+1. **0 exact or near-duplicate goals** against MobileWorld-117 (word 1–2gram TF-IDF max cosine `< 0.50`; char 4-gram max cosine `< 0.50`).
+2. **0 shared benchmark-injected assets** (all tasks referencing any channel, file, email, or entity injected by MobileWorld-117 were removed).
+3. **100% standalone code verification**: replayed `atlasgui.verify.cli.verify_offline` on all 6,157 tasks (`6,157 / 6,157` positive pass, `6,157 / 6,157` null fail, `0` errors).
+
+---
+
+## App Coverage (6,157 Tasks)
+
+| App | Tasks | App | Tasks | App | Tasks |
+|---|---:|---|---:|---|---:|
+| Calendar | 1,971 | Clock | 703 | Chrome *(online)* | 220 |
+| Mail | 1,919 | Mastodon | 664 | Gallery | 162 |
+| Contacts | 1,876 | Mattermost | 439 | Docreader | 127 |
+| Messages | 1,456 | Settings | 391 | Maps *(online)* | 15 |
+| Files | 786 | Taodian | 289 | Camera | 12 |
+
+*(Multi-app workflows are counted under each participating app.)*
+
+---
+
+## Quick Start
+
+### 1. Install
+
+```bash
+pip install -e .
+```
+
+### 2. Build the `atlas_base` Environment Snapshot
+
+Start a [MobileWorld](https://github.com/Tongyi-MAI/MobileWorld) Docker container (e.g., `mobile_world_env_0`) and run `build_baseline.py` inside it:
+
+```bash
+docker cp atlasgui/env/build_baseline.py mobile_world_env_0:/tmp/build_baseline.py
+docker exec mobile_world_env_0 /app/service/.venv/bin/python3 /tmp/build_baseline.py
+```
+
+### 3. Capture State & Verify Tasks
+
+```bash
+# Capture BEFORE snapshot after loading atlas_base
+atlasgui-verify --snapshot --container mobile_world_env_0 --out before.json
+
+# ... run your agent with atlasgui/harness/mai_gym_agent.py ...
+
+# Capture AFTER snapshot
+atlasgui-verify --snapshot --container mobile_world_env_0 --out after.json
+
+# Run deterministic verification offline
+atlasgui-verify   --tasks tasks/tasks.jsonl.gz   --task-id p3_calendar_0001   --before before.json   --after after.json   --answer ""
+```
+
+### 4. Load Datasets from Hugging Face
+
+```python
+from datasets import load_dataset
+
+tasks = load_dataset("huyonger/AtlasGUI-Data", "tasks")
+qwen_traj = load_dataset("huyonger/AtlasGUI-Data", "trajectories_qwen")
+teacher_traj = load_dataset("huyonger/AtlasGUI-Data", "trajectories_teacher")
+knowledge = load_dataset("huyonger/AtlasGUI-Data", "knowledge")
+```
+
+---
+
+## License
+
+- **Code (`atlasgui/`, `tests/`)**: Apache-2.0 License.
+- **Data (`tasks/` and [`huyonger/AtlasGUI-Data`](https://huggingface.co/datasets/huyonger/AtlasGUI-Data))**: See the Hugging Face Dataset Card for per-subset provenance and model attribution (`Qwen3.8-27B`, `gpt-6.2-astra`, `claude-opus-5-5`).
