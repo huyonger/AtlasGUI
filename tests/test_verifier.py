@@ -1,4 +1,4 @@
-"""Standalone verification tests for AtlasGUI package and 6,157 tasks."""
+"""Standalone verification tests for AtlasGUI package and 6,342 tasks."""
 from __future__ import annotations
 
 import gzip
@@ -35,7 +35,7 @@ def test_tasks_and_catalog_integrity() -> None:
                 if rl.get("source"):
                     assert rl["source"] in catalog_ids, f"unknown source {rl['source']} in {tid}"
             count += 1
-    assert count == 6157, f"expected 6157 tasks, got {count}"
+    assert count == 6342, f"expected 6342 tasks, got {count}"
 
 
 def test_state_diff_verifier() -> None:
@@ -81,4 +81,4 @@ if __name__ == "__main__":
     test_tasks_and_catalog_integrity()
     test_state_diff_verifier()
     test_episode_to_sft_steps()
-    print("ALL TESTS PASSED (6,157 tasks + verifier + step-level SFT converter verified)")
+    print("ALL TESTS PASSED (6,342 tasks + verifier + step-level SFT converter verified)")

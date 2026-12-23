@@ -18,7 +18,9 @@ AtlasGUI/
 │   ├── data/
 │   │   └── to_sft_steps.py        # Expands episode-level HF trajectories -> step-level SFT JSONL (`atlasgui-to-sft`)
 │   ├── env/
-│   │   └── build_baseline.py      # Builds unified `atlas_base` snapshot in a MobileWorld container
+│   │   ├── build_baseline.py      # Builds unified `atlas_base` snapshot in a MobileWorld container
+│   │   ├── gen_assets.py          # Generates standalone synthetic PDF/invoice/whiteboard/log overlay assets
+│   │   └── task_overlay.py        # Applies per-task isolated overlays on top of `atlas_base`
 │   ├── verify/
 │   │   ├── state.py               # Reads 55 structured device & backend state sources
 │   │   ├── catalog.json           # State source catalog across 15 Android apps
@@ -28,7 +30,7 @@ AtlasGUI/
 │   └── harness/
 │       └── mai_gym_agent.py       # MAI-Gym `mai-gym-mobile-use` adapter for MobileWorld
 ├── tasks/
-│   └── tasks.jsonl.gz             # 6,157 verified tasks (42,051 declarative rules)
+│   └── tasks.jsonl.gz             # 6,342 verified tasks (42,290 declarative rules)
 └── tests/
     └── test_verifier.py           # Standalone schema & verifier tests
 ```
@@ -39,11 +41,11 @@ AtlasGUI/
 
 | Artifact | Location | Scale & Verification |
 |---|---|---|
-| **Environment Builder** | `atlasgui/env/build_baseline.py` | Builds one deterministic `atlas_base` snapshot inside a standard MobileWorld Docker container (15 Android apps, fixed clock `2025-10-16 12:00 UTC`), aggregating MobileWorld's `init_state` together with the data-injection hooks of 51 public GUI-only tasks into a single unified environment state. Official `init_state` is left untouched. |
+| **Environment Builder & Overlays** | `atlasgui/env/` | `build_baseline.py` builds one deterministic `atlas_base` snapshot inside a standard MobileWorld Docker container (15 Android apps, fixed clock `2025-10-16 12:00 UTC`), aggregating MobileWorld's `init_state` together with the data-injection hooks of 51 public GUI-only tasks into a single unified environment state. `gen_assets.py` & `task_overlay.py` apply isolated per-task overlays (synthetic multi-page PDFs, invoices, whiteboards, emails, channels, and dynamic clocks) without mutating `atlas_base` or `init_state`. |
 | **Deterministic Code Verifier** | `atlasgui/verify/` | Snapshots 55 device/backend state sources (SQLite, ContentProvider, Settings, Files, SharedPrefs, PostgreSQL) in one round trip and evaluates `state` and `answer` rules with pure code (**no LLM judge**). |
-| **6,157 Verified Tasks** | `tasks/tasks.jsonl.gz` & [`huyonger/AtlasGUI-Tasks`](https://huggingface.co/datasets/huyonger/AtlasGUI-Tasks) | 6,157 tasks (5,600 train / 557 val; 5,922 offline / 235 online Chrome & Maps) with **42,051 declarative rules**. Verified offline via `atlasgui.verify`: **6,157 / 6,157 positive pass** and **6,157 / 6,157 null/empty fail**. Audited for **zero exact or near-duplicate goals** against MobileWorld-117 (see environment-sharing note below). |
+| **6,342 Verified Tasks** | `tasks/tasks.jsonl.gz` & [`huyonger/AtlasGUI-Tasks`](https://huggingface.co/datasets/huyonger/AtlasGUI-Tasks) | 6,342 tasks (5,785 train / 557 val; 6,087 offline / 255 online Chrome & Maps) with **42,290 declarative rules**. Verified offline via `atlasgui.verify`: **6,342 / 6,342 positive pass** and **6,342 / 6,342 null/empty fail**. Audited for **zero exact or near-duplicate goals** against MobileWorld-117 (see environment-sharing note below). |
 | **MAI-Gym Harness Adapter** | `atlasgui/harness/mai_gym_agent.py` | Plugs MAI-Gym's `MAIGymMobileUsePolicy` (`<think>...</think>` + `<tool_call>{"name": "mobile_use", ...}</tool_call>`, `0–999` grid, `MAI_GYM_SPLIT_THINK=1`) into MobileWorld. |
-| **Multi-Model Trajectories** | [`huyonger/AtlasGUI-Trajectories`](https://huggingface.co/datasets/huyonger/AtlasGUI-Trajectories) | • **`qwen`**: 4,836 `Qwen3.8-27B` trajectories (98,966 steps with `<think>` CoT + screenshots)<br>• **`teacher`**: 6,157 teacher trajectories (123,592 steps + screenshots), explicitly labeled with `source_family` / `source_model` (`GPT` / `gpt-6.2-astra`: 5,736 tasks; `Opus` / `claude-opus-5-5`: 421 tasks) |
+| **Multi-Model Trajectories** | [`huyonger/AtlasGUI-Trajectories`](https://huggingface.co/datasets/huyonger/AtlasGUI-Trajectories) | • **`qwen`**: 4,836 `Qwen3.8-27B` trajectories (98,966 steps with `<think>` CoT + screenshots)<br>• **`teacher`**: 6,342 teacher trajectories (126,022 steps + screenshots), explicitly labeled with `source_family` / `source_model` (`GPT` / `gpt-6.2-astra`: 5,921 tasks; `Opus` / `claude-opus-5-5`: 421 tasks) |
 | **UI Knowledge Q&A** | [`huyonger/AtlasGUI-Knowledge`](https://huggingface.co/datasets/huyonger/AtlasGUI-Knowledge) | 8,085 image-grounded UI Knowledge Q&A pairs across all 15 apps (1,218 unique screenshots). |
 
 ---
@@ -54,19 +56,19 @@ Every task in `tasks/tasks.jsonl.gz` was audited against the official MobileWorl
 
 1. **Zero exact or near-duplicate goals** against MobileWorld-117 (word 1–2gram TF-IDF max cosine `< 0.50`; char 4-gram max cosine `< 0.50`).
 2. **Shared underlying environment assets (important disclosure)**: to construct a rich, single-snapshot initial state (`atlas_base`), [`atlasgui/env/build_baseline.py`](atlasgui/env/build_baseline.py) combines MobileWorld's `init_state` with the data-injection hooks (`initialize_task_hook`) of 51 public MobileWorld GUI-only tasks (e.g., emails, SMS invitations, local documents/invoices/CVs, Mattermost channels, and Mall configs). Consequently, **AtlasGUI shares underlying environment fixtures/assets with MobileWorld**, and a subset of synthetic tasks operate on those shared files, messages, emails, or channels under distinct goals and workflows. Researchers evaluating models trained on AtlasGUI against MobileWorld should account for this shared-environment, in-domain asset setting.
-3. **100% standalone code verification**: replayed `atlasgui.verify.cli.verify_offline` on all 6,157 tasks (`6,157 / 6,157` positive pass, `6,157 / 6,157` null fail, `0` errors).
+3. **100% standalone code verification**: replayed `atlasgui.verify.cli.verify_offline` on all 6,342 tasks (`6,342 / 6,342` positive pass, `6,342 / 6,342` null fail, `0` errors).
 
 ---
 
-## App Coverage (6,157 Tasks)
+## App Coverage (6,342 Tasks)
 
 | App | Tasks | App | Tasks | App | Tasks |
 |---|---:|---|---:|---|---:|
-| Calendar | 1,971 | Clock | 703 | Chrome *(online)* | 220 |
-| Mail | 1,919 | Mastodon | 664 | Gallery | 162 |
-| Contacts | 1,876 | Mattermost | 439 | Docreader | 127 |
-| Messages | 1,456 | Settings | 391 | Maps *(online)* | 15 |
-| Files | 786 | Taodian | 289 | Camera | 12 |
+| Calendar | 1,995 | Clock | 706 | Chrome *(online)* | 271 |
+| Mail | 1,990 | Mastodon | 696 | Gallery | 162 |
+| Contacts | 1,880 | Mattermost | 467 | Docreader | 159 |
+| Messages | 1,473 | Settings | 391 | Maps *(online)* | 20 |
+| Files | 834 | Taodian | 289 | Camera | 12 |
 
 *(Multi-app workflows are counted under each participating app.)*
 
