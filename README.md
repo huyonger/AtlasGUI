@@ -3,7 +3,10 @@
 **AtlasGUI** is an open-source, verifiable Android GUI environment, task suite, and deterministic state-diff verifier built on [MobileWorld](https://github.com/Tongyi-MAI/MobileWorld) and the [MAI-Gym](https://github.com/Tongyi-MAI/MAI-Gym) `mai-gym-mobile-use` harness.
 
 - **GitHub (Environment + Verifier + Tasks + Harness)**: [`huyonger/AtlasGUI`](https://github.com/huyonger/AtlasGUI)
-- **Hugging Face Dataset (Tasks + Multi-Model Trajectories + UI Knowledge)**: [`huyonger/AtlasGUI-Data`](https://huggingface.co/datasets/huyonger/AtlasGUI-Data)
+- **Hugging Face Collection**: [`AtlasGUI`](https://huggingface.co/collections/huyonger/atlasgui-6b2b20a3b432f49de28ac561)
+  - Tasks: [`huyonger/AtlasGUI-Tasks`](https://huggingface.co/datasets/huyonger/AtlasGUI-Tasks)
+  - Trajectories: [`huyonger/AtlasGUI-Trajectories`](https://huggingface.co/datasets/huyonger/AtlasGUI-Trajectories)
+  - UI Knowledge: [`huyonger/AtlasGUI-Knowledge`](https://huggingface.co/datasets/huyonger/AtlasGUI-Knowledge)
 
 ---
 
@@ -36,9 +39,10 @@ AtlasGUI/
 |---|---|---|
 | **Environment Builder** | `atlasgui/env/build_baseline.py` | Builds one deterministic `atlas_base` snapshot inside a standard MobileWorld Docker container (15 Android apps, fixed clock `2025-10-16 12:00 UTC`). Official `init_state` is left untouched. |
 | **Deterministic Code Verifier** | `atlasgui/verify/` | Snapshots 55 device/backend state sources (SQLite, ContentProvider, Settings, Files, SharedPrefs, PostgreSQL) in one round trip and evaluates `state` and `answer` rules with pure code (**no LLM judge**). |
-| **6,157 Verified Tasks** | `tasks/tasks.jsonl.gz` & HF `tasks` | 6,157 tasks (5,600 train / 557 val; 5,922 offline / 235 online Chrome & Maps) with **42,051 declarative rules**. Verified offline via `atlasgui.verify`: **6,157 / 6,157 positive pass** and **6,157 / 6,157 null/empty fail**. **Zero overlap** with MobileWorld-117 tasks or benchmark-injected files/channels. |
+| **6,157 Verified Tasks** | `tasks/tasks.jsonl.gz` & [`huyonger/AtlasGUI-Tasks`](https://huggingface.co/datasets/huyonger/AtlasGUI-Tasks) | 6,157 tasks (5,600 train / 557 val; 5,922 offline / 235 online Chrome & Maps) with **42,051 declarative rules**. Verified offline via `atlasgui.verify`: **6,157 / 6,157 positive pass** and **6,157 / 6,157 null/empty fail**. **Zero overlap** with MobileWorld-117 tasks or benchmark-injected files/channels. |
 | **MAI-Gym Harness Adapter** | `atlasgui/harness/mai_gym_agent.py` | Plugs MAI-Gym's `MAIGymMobileUsePolicy` (`<think>...</think>` + `<tool_call>{"name": "mobile_use", ...}</tool_call>`, `0–999` grid, `MAI_GYM_SPLIT_THINK=1`) into MobileWorld. |
-| **Trajectories & UI Knowledge** | HF [`huyonger/AtlasGUI-Data`](https://huggingface.co/datasets/huyonger/AtlasGUI-Data) | • **`trajectories_qwen`**: 4,836 `Qwen3.8-27B` trajectories (98,966 steps with `<think>` CoT + screenshots)<br>• **`trajectories_teacher`**: 6,157 teacher trajectories (123,592 steps + screenshots), explicitly labeled with `source_family` / `source_model` (`GPT` / `gpt-6.2-astra`: 5,736 tasks; `Opus` / `claude-opus-5-5`: 421 tasks)<br>• **`knowledge`**: 8,085 image-grounded UI Knowledge Q&A pairs across all 15 apps |
+| **Multi-Model Trajectories** | [`huyonger/AtlasGUI-Trajectories`](https://huggingface.co/datasets/huyonger/AtlasGUI-Trajectories) | • **`qwen`**: 4,836 `Qwen3.8-27B` trajectories (98,966 steps with `<think>` CoT + screenshots)<br>• **`teacher`**: 6,157 teacher trajectories (123,592 steps + screenshots), explicitly labeled with `source_family` / `source_model` (`GPT` / `gpt-6.2-astra`: 5,736 tasks; `Opus` / `claude-opus-5-5`: 421 tasks) |
+| **UI Knowledge Q&A** | [`huyonger/AtlasGUI-Knowledge`](https://huggingface.co/datasets/huyonger/AtlasGUI-Knowledge) | 8,085 image-grounded UI Knowledge Q&A pairs across all 15 apps (1,218 unique screenshots). |
 
 ---
 
@@ -103,10 +107,10 @@ atlasgui-verify   --tasks tasks/tasks.jsonl.gz   --task-id p3_calendar_0001   --
 ```python
 from datasets import load_dataset
 
-tasks = load_dataset("huyonger/AtlasGUI-Data", "tasks")
-qwen_traj = load_dataset("huyonger/AtlasGUI-Data", "trajectories_qwen")
-teacher_traj = load_dataset("huyonger/AtlasGUI-Data", "trajectories_teacher")
-knowledge = load_dataset("huyonger/AtlasGUI-Data", "knowledge")
+tasks = load_dataset("huyonger/AtlasGUI-Tasks")
+qwen_traj = load_dataset("huyonger/AtlasGUI-Trajectories", "qwen", streaming=True)
+teacher_traj = load_dataset("huyonger/AtlasGUI-Trajectories", "teacher", streaming=True)
+knowledge = load_dataset("huyonger/AtlasGUI-Knowledge")
 ```
 
 ---
@@ -114,4 +118,4 @@ knowledge = load_dataset("huyonger/AtlasGUI-Data", "knowledge")
 ## License
 
 - **Code (`atlasgui/`, `tests/`)**: Apache-2.0 License.
-- **Data (`tasks/` and [`huyonger/AtlasGUI-Data`](https://huggingface.co/datasets/huyonger/AtlasGUI-Data))**: See the Hugging Face Dataset Card for per-subset provenance and model attribution (`Qwen3.8-27B`, `gpt-6.2-astra`, `claude-opus-5-5`).
+- **Data (`tasks/` and the [`AtlasGUI` Hugging Face Collection](https://huggingface.co/collections/huyonger/atlasgui-6b2b20a3b432f49de28ac561))**: See each dataset card for per-subset provenance and model attribution (`Qwen3.8-27B`, `gpt-6.2-astra`, `claude-opus-5-5`).
