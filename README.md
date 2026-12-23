@@ -15,6 +15,8 @@
 ```text
 AtlasGUI/
 ├── atlasgui/
+│   ├── data/
+│   │   └── to_sft_steps.py        # Expands episode-level HF trajectories -> step-level SFT JSONL (`atlasgui-to-sft`)
 │   ├── env/
 │   │   └── build_baseline.py      # Builds unified `atlas_base` snapshot in a MobileWorld container
 │   ├── verify/
@@ -102,7 +104,22 @@ atlasgui-verify --snapshot --container mobile_world_env_0 --out after.json
 atlasgui-verify   --tasks tasks/tasks.jsonl.gz   --task-id p3_calendar_0001   --before before.json   --after after.json   --answer ""
 ```
 
-### 4. Load Datasets from Hugging Face
+### 4. Load Datasets & Export Step-Level SFT Data
+
+`huyonger/AtlasGUI-Trajectories` is stored at the **episode level** on Hugging Face (1 row = 1 full trajectory) to avoid ~3× screenshot duplication across history windows and keep the archive flexible for RL, world-model, and custom history-length training.
+
+Use the bundled `atlasgui-to-sft` CLI to stream directly from Hugging Face and expand episodes into standard step-level `{"messages", "images"}` JSONL (with deduplicated on-disk WebP screenshots):
+
+```bash
+# Export unhinted Qwen3.8-27B trajectories as step-level SFT data (3 history images)
+atlasgui-to-sft --config qwen --split train --only-unhinted --image-retention 3 --out-dir ./sft_qwen
+
+# Export GPT or Opus teacher trajectories separately
+atlasgui-to-sft --config teacher --split train --source-family GPT --image-retention 3 --out-dir ./sft_gpt
+atlasgui-to-sft --config teacher --split train --source-family Opus --image-retention 3 --out-dir ./sft_opus
+```
+
+Or load the Parquet splits directly with `datasets`:
 
 ```python
 from datasets import load_dataset

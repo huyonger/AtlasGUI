@@ -15,6 +15,7 @@ dependencies = [
 
 [project.scripts]
 atlasgui-verify = "atlasgui.verify.cli:main"
+atlasgui-to-sft = "atlasgui.data.to_sft_steps:main"
 
 [tool.setuptools.packages.find]
 include = ["atlasgui*"]

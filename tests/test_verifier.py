@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from atlasgui.data.to_sft_steps import HISTORY_IMAGE_PLACEHOLDER, episode_to_sft_steps
 from atlasgui.verify import CATALOG, remap_mm_ids, run_checks
 
 
@@ -49,7 +50,35 @@ def test_state_diff_verifier() -> None:
     assert run_checks(remap_mm_ids(rules, before), before, before, answer="")["pass"] is False
 
 
+def test_episode_to_sft_steps() -> None:
+    ep = {
+        "task_id": "demo_0001",
+        "goal": "Open Settings",
+        "split": "train",
+        "harness": "mai-gym-mobile-use",
+        "source_role": "student",
+        "source_family": "Qwen",
+        "source_model": "Qwen3.8-27B",
+        "hinted": False,
+        "has_cot": True,
+        "system_prompt": "SYS",
+        "steps_json": json.dumps([{"step": i, "response": f"resp_{i}"} for i in range(1, 6)]),
+    }
+    imgs = [f"images/demo_0001/step_{i}.webp" for i in range(1, 6)]
+    rows = episode_to_sft_steps(ep, imgs, image_retention=3)
+    assert len(rows) == 5
+    # Step 1 (idx 0): 1 image, 0 collapsed
+    assert rows[0]["images"] == imgs[:1]
+    assert sum(m["content"] == HISTORY_IMAGE_PLACEHOLDER for m in rows[0]["messages"]) == 0
+    # Step 5 (idx 4): last 3 images kept, first 2 collapsed
+    assert rows[4]["images"] == imgs[2:5]
+    assert sum(m["content"] == "<image>" for m in rows[4]["messages"]) == 3
+    assert sum(m["content"] == HISTORY_IMAGE_PLACEHOLDER for m in rows[4]["messages"]) == 2
+    assert rows[4]["messages"][-1]["content"] == "resp_5"
+
+
 if __name__ == "__main__":
     test_tasks_and_catalog_integrity()
     test_state_diff_verifier()
-    print("ALL TESTS PASSED (6,157 tasks + verifier verified)")
+    test_episode_to_sft_steps()
+    print("ALL TESTS PASSED (6,157 tasks + verifier + step-level SFT converter verified)")
