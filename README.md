@@ -50,6 +50,16 @@ AtlasGUI/
 
 ---
 
+## Model & Benchmark Results
+
+**AtlasGUI-27B** is an end-to-end 27B Android GUI agent fine-tuned from `Qwen3.8-27B` on synthetic AtlasGUI trajectories (SFT + preference optimization).
+
+| Model | Base Model | Harness | Settings | MobileWorld GUI-Only (117 tasks) |
+|---|---|---|---|---:|
+| **AtlasGUI-27B** | `Qwen3.8-27B` | Official `general_e2e` | `max_steps=50`, `runs=1`, `num_images_in_history=3`, `temperature=0.0` | **74.4%** (87 / 117) |
+
+---
+
 ## Goal Deduplication, Shared Environment Assets & Verification
 
 Every task in `tasks/tasks.jsonl.gz` was audited against the official MobileWorld task suite (and specifically the 117 GUI-Only evaluation suite):
